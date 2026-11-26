@@ -6,9 +6,11 @@ import Users.ActivityType;
 import Users.BestTime;
 import Users.Competitive_swimmer;
 import Users.Member;
+import Users.CompetitionResult;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Controller {
     private final FileHandler fileHandler = new FileHandler("temp.csv");
@@ -23,8 +25,8 @@ public class Controller {
         return memberManager.getMemberArrayList();
     }
 
-    public boolean createMember(String name, LocalDate dateOfBirth, ActivityType activityType) {
-        boolean result = memberManager.createMember(name, dateOfBirth, activityType);
+    public boolean createMember(String name, LocalDate dateOfBirth, ActivityType activityType, List<Discipline> disciplines) {
+        boolean result = memberManager.createMember(name, dateOfBirth, activityType, disciplines);
         if (result) {
             changed = true;
         }
@@ -40,7 +42,7 @@ public class Controller {
     }
 
     public boolean addTime(int uuid, Discipline discipline, double time, LocalDate date) {
-        Member member = memberManager.findMember(uuid);
+        Member member = memberManager.findMemberByUUID(uuid);
         if (member instanceof Competitive_swimmer swimmer) {
             boolean result = swimmer.registerTrainingTime(discipline, date, time);
             changed = true;
@@ -66,5 +68,24 @@ public class Controller {
         }
 
         return 0;
+    }
+
+    public boolean isCompetitiveSwimmer(int uuid) {
+        Member member = memberManager.findMemberByUUID(uuid);
+        return member instanceof Competitive_swimmer;
+    }
+
+    public boolean addCompetitionResult(int uuid, String competitionName, LocalDate date, Discipline discipline, int placement, double time) {
+        Member member = memberManager.findMemberByUUID(uuid);
+        if (member instanceof Competitive_swimmer swimmer) {
+            if (!swimmer.getDisciplines().contains(discipline)) {
+                throw new IllegalArgumentException("The swimmer is not registered for this dislipline!");
+            }
+           CompetitionResult result = new CompetitionResult(competitionName, date, discipline, placement, time);
+           swimmer.addCompetitionResult(result);
+           changed = true;
+           return true;
+        }
+        return false;
     }
 }

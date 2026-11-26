@@ -3,65 +3,20 @@ package UI;
 import Activities.Discipline;
 import DomainModel.Controller;
 import Membership.Member_type;
-
 import Users.ActivityType;
-import Users.Member;
 import Users.Competitive_swimmer;
+import Users.Member;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 import java.util.concurrent.CancellationException;
-import java.util.ArrayList;
 
 public class UserInterface {
     private final Scanner scanner = new Scanner(System.in);
     private final Controller controller = new Controller();
-
-    // PLEASE: write any new commands in this section!
-    private static void printHelp() {
-        System.out.println();
-        System.out.println("Possible commands:");
-        System.out.println("- create - creates a new member to the database.");
-        System.out.println("- members - lists all current members");
-        System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
-        System.out.println("- fees - lists all members and their annual membership fees");
-        System.out.println("- exit - terminates the program");
-    }
-
-    private static String awaitInput(Scanner scanner, String text) {
-        // Await player input
-        System.out.println();
-        // don't write the message line if an empty text string is provided
-        if (!text.isEmpty()) {
-            System.out.println(text);
-        }
-        System.out.print("> ");
-        return scanner.nextLine();
-    }
-
-    private static int awaitInputInt(Scanner scanner, String text) {
-        // Keep asking until the player enters a valid integer
-        while (true) {
-            try {
-                // reuse await input and parse it to an integer. Reprompts if the input isn't an integer.
-                return Integer.parseInt(awaitInput(scanner, text).trim());
-            } catch (NumberFormatException e) {
-                System.out.println("That is not a whole number! Enter a whole number ex: 1, 2, 3 or 4");
-            }
-        }
-    }
-
-    private static double awaitInputDouble(Scanner scanner, String text) {
-        while (true) {
-            try {
-                // replace(",", ".") så både 32,45 og 32.45 virker
-                return Double.parseDouble(awaitInput(scanner, text).trim().replace(",", "."));
-            } catch (NumberFormatException e) {
-                System.out.println("That is not a number! Enter e.g. 32.45");
-            }
-        }
-    }
 
     public void startUI() {
         while (true) {
@@ -72,12 +27,25 @@ public class UserInterface {
                 case "members" -> listMembers();
                 case "add time" -> addTime();
                 case "fees" -> showAnnualFees();
+                case "add competition result" -> registerCompetitionResult();
                 case "exit" -> {
                     return;
                 }
                 default -> System.out.println("Invalid action!");
             }
         }
+    }
+
+    // PLEASE: write any new commands in this section!
+    private static void printHelp() {
+        System.out.println();
+        System.out.println("Possible commands:");
+        System.out.println("- create - creates a new member to the database.");
+        System.out.println("- members - lists all current members");
+        System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
+        System.out.println("- add competition result - registers a competition result");
+        System.out.println("- fees - lists all members and their annual membership fees");
+        System.out.println("- exit - terminates the program");
     }
 
     private ActivityType parseActivityType() {
@@ -104,6 +72,7 @@ public class UserInterface {
             }
         }
     }
+
 
     /**
      * Parses a LocalDate (date) based on action.
@@ -157,6 +126,37 @@ public class UserInterface {
         ActivityType activityType = member.getActivityType();
         return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
     }
+    private static String awaitInput(Scanner scanner, String text) {
+        // Await player input
+        System.out.println();
+        // don't write the message line if an empty text string is provided
+        if (!text.isEmpty()) {
+            System.out.println(text);
+        }
+        System.out.print("> ");
+        return scanner.nextLine();
+    }
+
+    private static int awaitInputInt(Scanner scanner, String text) {
+        // Keep asking until the player enters a valid integer
+        while (true) {
+            try {
+                // reuse await input and parse it to an integer. Reprompts if the input isn't an integer.
+                return Integer.parseInt(awaitInput(scanner, text).trim());
+            } catch (NumberFormatException e) {
+                System.out.println("That is not a whole number! Enter a whole number ex: 1, 2, 3 or 4");
+            }
+        }
+    }
+
+    public String formatMember(Member member) {
+        String name = member.getName();
+        int age = member.getAge(LocalDate.now());
+        int uuid = member.getUUID();
+        Member_type memberType = member.getMemberType();
+        ActivityType activityType = member.getActivityType();
+        return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
+    }
 
     private Discipline parseDiscipline(Scanner scanner) {
         while (true) {
@@ -184,6 +184,50 @@ public class UserInterface {
         }
     }
 
+    private List<Discipline> parseDisciplines() {
+        List<Discipline> chosen = new ArrayList<>();
+        while (true) {
+            System.out.println();
+            System.out.println("Chosen so far: " + chosen);
+            System.out.println("1. Crawl");
+            System.out.println("2. Butterfly");
+            System.out.println("3. Backstroke");
+            System.out.println("4. Breaststroke");
+            System.out.println("0. Done");
+            int input = awaitInputInt(scanner, "Add a discipline:");
+
+            Discipline d = null;
+            switch (input) {
+                case 0 -> {
+                    if (chosen.isEmpty()) {
+                        System.out.println("A competitive swimmer needs at least one discipline.");
+                    } else {
+                        return chosen;
+                    }
+                }
+                case 1 -> d = Discipline.CRAWL;
+                case 2 -> d = Discipline.BUTTERFLY;
+                case 3 -> d = Discipline.BACKSTROKE;
+                case 4 -> d = Discipline.BREASTSTROKE;
+                default -> System.out.println("That's not a valid choice. Try again.");
+            }
+            if (d != null && !chosen.contains(d)) { // undgå dubletter
+                chosen.add(d);
+            }
+        }
+    }
+
+    private static double awaitInputDouble(Scanner scanner, String text) {
+        while (true) {
+            try {
+                // replace(",", ".") both comma and dot works now
+                return Double.parseDouble(awaitInput(scanner, text).trim().replace(",", "."));
+            } catch (NumberFormatException e) {
+                System.out.println("That is not a number! Enter e.g. 32.45");
+            }
+        }
+    }
+
     // command methods:
 
     private void createMember() {
@@ -194,8 +238,15 @@ public class UserInterface {
             String name = promptMemberName();
             LocalDate dateOfBirth = promptLocalDateFromString(1, "Date of birth");
             ActivityType activityType = parseActivityType();
+
+            // Kun konkurrencesvømmere skal vælge discipliner
+            List<Discipline> disciplines = new ArrayList<>();
+            if (activityType == ActivityType.COMPETITIVE) {
+                disciplines = parseDisciplines();
+            }
+
             // creates the member and adds them to the memberList
-            boolean result = controller.createMember(name, dateOfBirth, activityType);
+            boolean result = controller.createMember(name, dateOfBirth, activityType, disciplines);
             // result handling, prints a message if it fails or not for some unknown reason.
             if (result) {
                 System.out.println("Created the member");
@@ -213,7 +264,12 @@ public class UserInterface {
             System.out.println("There are no members in the club.");
         } else {
             for (Member member : members) {
-                System.out.println(formatMember(member));
+                String line = formatMember(member);
+                // Konkurrencesvømmere får også deres discipliner vist
+                if (member instanceof Competitive_swimmer swimmer) {
+                    line += " | " + swimmer.getDisciplines();
+                }
+                System.out.println(line);
             }
         }
     }
@@ -252,6 +308,43 @@ public class UserInterface {
         } else {
             System.out.println("the time was not better than " +
                     controller.getBestTime(uuid, discipline));
+        }
+        if (controller.addTime(uuid, discipline, time, date)) {
+            System.out.println("Time registered");
+        } else System.out.println("Time not registered (unknown UUID or not faster than current best time)");
+    }
+
+    private void registerCompetitionResult() {
+        System.out.println("Registering a new competition result...");
+        for (Member m : controller.getMemberArrayList()) {
+            if (m instanceof Competitive_swimmer) {
+                System.out.println(m.getUUID() + " - " + m.getName());
+            }
+        }
+
+        int uuid = awaitInputInt(scanner, "Swimmer UUID?");
+        if (!controller.isCompetitiveSwimmer(uuid)) {
+            System.out.println("No competitive swimmer with that UUID");
+            return;
+        }
+        String competitionName = awaitInput(scanner, "Competition name?");
+        LocalDate date = promptLocalDateFromString(1, "Competition date");
+        Discipline discipline = parseDiscipline(scanner);
+        int placement = awaitInputInt(scanner, "Competition placement?");
+
+        while (placement <= 0) {
+            System.out.println("Placement must be a positive number!");
+            placement = awaitInputInt(scanner, "Competition placement?");
+        }
+        double time = awaitInputDouble(scanner, "Time in seconds (e.g. 32.45)?");
+        try {
+            if (controller.addCompetitionResult(uuid, competitionName, date, discipline, placement, time)) {
+                System.out.println("Competition result registered!");
+            } else {
+                System.out.println("No competitive swimmer with that UUID");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
         }
     }
 }
