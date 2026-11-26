@@ -245,8 +245,13 @@ return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activity
         double time = awaitInputDouble(scanner, "Time in seconds (e.g. 32.45)?");
         LocalDate date = promptLocalDateFromString(1, "Enter the date of the time");
 
-        if (controller.addTime(uuid, discipline, time, date)) {
-            System.out.println("Time registered");
-        } else System.out.println("No competitive swimmer with that UUID");
+        if (!controller.swimmerExists(uuid)) {
+            System.out.println("No competitive swimmer with that UUID");
+        } else if (controller.addTime(uuid, discipline, time, date)) {
+            System.out.println("New best time!");
+        } else {
+            System.out.println("the time was not better than " +
+                    controller.getBestTime(uuid, discipline));
+        }
     }
 }
