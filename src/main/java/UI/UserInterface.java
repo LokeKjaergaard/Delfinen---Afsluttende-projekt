@@ -18,6 +18,51 @@ public class UserInterface {
     private final Scanner scanner = new Scanner(System.in);
     private final Controller controller = new Controller();
 
+    // PLEASE: write any new commands in this section!
+    private static void printHelp() {
+        System.out.println();
+        System.out.println("Possible commands:");
+        System.out.println("- create - creates a new member to the database.");
+        System.out.println("- members - lists all current members");
+        System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
+        System.out.println("- fees - lists all members and their annual membership fees");
+        System.out.println("- exit - terminates the program");
+    }
+
+    private static String awaitInput(Scanner scanner, String text) {
+        // Await player input
+        System.out.println();
+        // don't write the message line if an empty text string is provided
+        if (!text.isEmpty()) {
+            System.out.println(text);
+        }
+        System.out.print("> ");
+        return scanner.nextLine();
+    }
+
+    private static int awaitInputInt(Scanner scanner, String text) {
+        // Keep asking until the player enters a valid integer
+        while (true) {
+            try {
+                // reuse await input and parse it to an integer. Reprompts if the input isn't an integer.
+                return Integer.parseInt(awaitInput(scanner, text).trim());
+            } catch (NumberFormatException e) {
+                System.out.println("That is not a whole number! Enter a whole number ex: 1, 2, 3 or 4");
+            }
+        }
+    }
+
+    private static double awaitInputDouble(Scanner scanner, String text) {
+        while (true) {
+            try {
+                // replace(",", ".") så både 32,45 og 32.45 virker
+                return Double.parseDouble(awaitInput(scanner, text).trim().replace(",", "."));
+            } catch (NumberFormatException e) {
+                System.out.println("That is not a number! Enter e.g. 32.45");
+            }
+        }
+    }
+
     public void startUI() {
         while (true) {
             printHelp();
@@ -33,17 +78,6 @@ public class UserInterface {
                 default -> System.out.println("Invalid action!");
             }
         }
-    }
-
-    // PLEASE: write any new commands in this section!
-    private static void printHelp() {
-        System.out.println();
-        System.out.println("Possible commands:");
-        System.out.println("- create - creates a new member to the database.");
-        System.out.println("- members - lists all current members");
-        System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
-        System.out.println("- fees - lists all members and their annual membership fees");
-        System.out.println("- exit - terminates the program");
     }
 
     private ActivityType parseActivityType() {
@@ -70,7 +104,6 @@ public class UserInterface {
             }
         }
     }
-
 
     /**
      * Parses a LocalDate (date) based on action.
@@ -116,36 +149,14 @@ public class UserInterface {
         }
     }
 
-    private static String awaitInput(Scanner scanner, String text) {
-        // Await player input
-        System.out.println();
-        // don't write the message line if an empty text string is provided
-        if (!text.isEmpty()) {
-            System.out.println(text);
-        }
-        System.out.print("> ");
-        return scanner.nextLine();
+    public String formatMember(Member member) {
+        String name = member.getName();
+        int age = member.getAge(LocalDate.now());
+        int uuid = member.getUUID();
+        Member_type memberType = member.getMemberType();
+        ActivityType activityType = member.getActivityType();
+        return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
     }
-
-    private static int awaitInputInt(Scanner scanner, String text) {
-        // Keep asking until the player enters a valid integer
-        while (true) {
-            try {
-                // reuse await input and parse it to an integer. Reprompts if the input isn't an integer.
-                return Integer.parseInt(awaitInput(scanner, text).trim());
-            } catch (NumberFormatException e) {
-                System.out.println("That is not a whole number! Enter a whole number ex: 1, 2, 3 or 4");
-            }
-        }
-    }
-public String formatMember(Member member) {
-String name = member.getName();
-int age = member.getAge(LocalDate.now());
-int uuid = member.getUUID();
-Member_type memberType = member.getMemberType();
-ActivityType activityType = member.getActivityType();
-return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
-}
 
     private Discipline parseDiscipline(Scanner scanner) {
         while (true) {
@@ -169,17 +180,6 @@ return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activity
                     return Discipline.BREASTSTROKE;
                 }
                 default -> System.out.println("That's not a valid choice. Try again.");
-            }
-        }
-    }
-
-    private static double awaitInputDouble(Scanner scanner, String text) {
-        while (true) {
-            try {
-                // replace(",", ".") så både 32,45 og 32.45 virker
-                return Double.parseDouble(awaitInput(scanner, text).trim().replace(",", "."));
-            } catch (NumberFormatException e) {
-                System.out.println("That is not a number! Enter e.g. 32.45");
             }
         }
     }

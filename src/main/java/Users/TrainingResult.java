@@ -15,13 +15,16 @@ public class TrainingResult {
         this.date = date;
 
     }
-    public LocalDate getDate(){
+
+    public LocalDate getDate() {
         return date;
     }
-    public double getTime(){
+
+    public double getTime() {
         return time;
     }
-    public Discipline getDiscipline(){
+
+    public Discipline getDiscipline() {
         return discipline;
     }
 }

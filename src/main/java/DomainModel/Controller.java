@@ -38,19 +38,22 @@ public class Controller {
         }
         return result;
     }
+
     public boolean addTime(int uuid, Discipline discipline, double time, LocalDate date) {
         Member member = memberManager.findMember(uuid);
         if (member instanceof Competitive_swimmer swimmer) {
-           boolean result = swimmer.registerTrainingTime(discipline,date, time);
+            boolean result = swimmer.registerTrainingTime(discipline, date, time);
             changed = true;
             return result;
         }
         return false;
     }
+
     public boolean swimmerExists(int uuid) {
         Member member = memberManager.findMember(uuid);
         return member instanceof Competitive_swimmer;
     }
+
     public double getBestTime(int uuid, Discipline discipline) {
         Member member = memberManager.findMember(uuid);
 

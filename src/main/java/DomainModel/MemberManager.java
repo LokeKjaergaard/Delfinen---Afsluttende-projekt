@@ -13,10 +13,10 @@ public class MemberManager {
     // the UUID list tracks all used UUIDs, in case we need to track it.
     private final ArrayList<Integer> UUIDArrayList = new ArrayList<>();
 
-    public ArrayList<Member> getCompetitiveSwimmers(){
+    public ArrayList<Member> getCompetitiveSwimmers() {
         ArrayList<Member> competitiveSwimmers = new ArrayList<>();
-        for(Member member : memberArrayList){
-            if (member instanceof Competitive_swimmer){
+        for (Member member : memberArrayList) {
+            if (member instanceof Competitive_swimmer) {
                 competitiveSwimmers.add(member);
             }
         }
@@ -42,8 +42,6 @@ public class MemberManager {
         }
         return memberArrayList.add(member);
     }
-
-
 
 
     public boolean deleteMember(Member member) {
@@ -74,7 +72,6 @@ public class MemberManager {
         }
         return null;
     }
-
 
 
 }
