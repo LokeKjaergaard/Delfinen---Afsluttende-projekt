@@ -15,8 +15,6 @@ import java.util.List;
 
 public class Controller {
     private final FileHandler fileHandler = new FileHandler("members.csv");
-    private final MemberManager memberManager = new MemberManager();
-    private final FileHandler fileHandler = new FileHandler("temp.csv");
     private final ClubManager clubManager = new ClubManager();
     private boolean changed = false;
 
