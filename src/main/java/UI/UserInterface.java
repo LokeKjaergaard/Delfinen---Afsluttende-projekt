@@ -31,6 +31,7 @@ public class UserInterface {
                 case "add competition result" -> registerCompetitionResult();
                 case "show teams" -> showTeams();
                 case "exit" -> {
+                    controller.saveData();
                     return;
                 }
                 default -> System.out.println("Invalid action!");

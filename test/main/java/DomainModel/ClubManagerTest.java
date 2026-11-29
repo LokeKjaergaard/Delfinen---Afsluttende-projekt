@@ -58,10 +58,10 @@ class ClubManagerTest {
 
     @Test
     void testFindMemberByName() {
-        memberManager.createMember("John", LocalDate.parse("2020-09-09"), ActivityType.PASSIVE);
-        memberManager.createMember("Jane", LocalDate.parse("2008-07-01"), ActivityType.COMPETITIVE);
+        clubManager.createMember("John", LocalDate.parse("2020-09-09"), ActivityType.PASSIVE);
+        clubManager.createMember("Jane", LocalDate.parse("2008-07-01"), ActivityType.COMPETITIVE);
 
-        Member result = memberManager.findMemberByName("John");
+        Member result = clubManager.findMemberByName("John");
 
         assertNotNull(result);
         assertEquals("John", result.getName());
@@ -72,7 +72,7 @@ class ClubManagerTest {
 
     @Test
     void testGetMembers() {
-        assertNotNull(memberManager.getMemberArrayList());
+        assertNotNull(clubManager.getMemberArrayList());
     }
 
 }

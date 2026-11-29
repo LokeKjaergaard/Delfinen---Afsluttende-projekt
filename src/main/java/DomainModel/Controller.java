@@ -19,11 +19,25 @@ public class Controller {
     private boolean changed = false;
 
     public Controller() {
+        for (Member member : fileHandler.loadMembers()) {
+            if (!clubManager.loadMember(member)) {
+                throw new IllegalStateException("Could not load member" + member.getUUID());
+            }
+        }
+        fileHandler.loadTrainingResults(clubManager.getMemberArrayList());
+        fileHandler.loadCompetitionResults(clubManager.getMemberArrayList());
 
     }
 
     public ArrayList<Member> getMemberArrayList() {
         return clubManager.getMemberArrayList();
+    }
+
+    public void saveData() {
+        fileHandler.saveMembers(clubManager.getMemberArrayList());
+        fileHandler.saveTrainingResults(clubManager.getMemberArrayList());
+        fileHandler.saveCompetitionResults(clubManager.getMemberArrayList());
+
     }
 
     public boolean createMember(String name, LocalDate dateOfBirth, ActivityType activityType, List<Discipline> disciplines) {

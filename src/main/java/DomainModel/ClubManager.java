@@ -56,6 +56,7 @@ public class ClubManager {
 
         UUIDArrayList.add(member.getUUID());
         memberArrayList.add(member);
+        return true;
     }
 
     public boolean deleteMember(Member member) {
