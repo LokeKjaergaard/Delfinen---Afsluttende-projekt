@@ -29,7 +29,7 @@ public class UserInterface {
                 case "add time" -> addTime();
                 case "fees" -> showAnnualFees();
                 case "add competition result" -> registerCompetitionResult();
-                case "show teams" -> showTeams();
+                case "show teams" -> promptListTeams();
                 case "exit" -> {
                     return;
                 }
@@ -47,7 +47,7 @@ public class UserInterface {
         System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
         System.out.println("- add competition result - registers a competition result");
         System.out.println("- fees - lists all members and their annual membership fees");
-        System.out.println("- show teams - Show all teams, you can choose between viewing only senior or junior teams");
+        System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
         System.out.println("- exit - terminates the program");
     }
 
@@ -374,56 +374,65 @@ public class UserInterface {
             }
         }
 
-    //todo: prase teams instead of members
-    private void showTeams() {
-        ArrayList<Member> teams = controller.getMemberArrayList();
-        System.out.println("Showing teams...");
-        if (teams.isEmpty()) {
-            System.out.println("There's no teams to display.");
+    private void promptListTeams() {
+        while (true) {
+            System.out.println("What teams do you want to see?");
+            System.out.println("1. All teams");
+            System.out.println("2. only Junior");
+            System.out.println("3. only ");
+            int result = awaitInputInt(scanner, "Input a choice as seen on the text above");
+            result--;
+            if (result < 0 || result > 2){
+                System.out.println("Not a valid choice, try again!");
+                continue;
+            }
+            listTeams(controller.getTeams(), result);
             return;
         }
-        System.out.println("no - Senior only");
-        System.out.println("yes - Junior only");
-        boolean sortByJunior = awaitInputBool(scanner, "Show senior or junior teams?");
-        printMembersByMemberType(sortByJunior);
     }
 
-    private void printTeams(boolean isJunior, ArrayList<Team> teamArrayList) {
-        //todo
-        if (teamArrayList.isEmpty()) {
-            System.out.println("There's no teams to display.");
-            return;
-        }
+    /**
+     *
+     * @param teams the list of teams to go through
+     * @param action 0 = all teams, 1 = junior only, 2 = senior only
+     */
 
-        Member_type memberType;
-
-        if (isJunior) {
-            memberType = Member_type.JUNIOR;
-        } else {
-            memberType = Member_type.SENIOR;
-        }
-
-        for (Team team : teamArrayList) {
-            if (team.getTeamMemberType() == memberType) {
-                if (team.getTeamName().isEmpty()) {
-                    System.out.println(team.getTeamNumber() + " | Trainer: " + team.getTeamTrainer().getName() + " | Team member(s): " + team.getAllTeamMembers().size());
-                    continue;
+    private void listTeams(ArrayList<Team> teams, int action) {
+        int i = 0;
+        switch (action) {
+            case 0 -> {
+                for (Team team : teams) {
+                    i++;
+                    System.out.print(i + ". ");
+                    formatTeam(team);
                 }
-                System.out.println(team.getTeamNumber() + " | Name: " + team.getTeamName() + "| Trainer: " + team.getTeamTrainer().getName() + " | Team member(s): " + team.getAllTeamMembers().size());
+            }
+            case 1 -> {
+                for (Team team : teams) {
+                    if (team.isJunior()) {
+                        i++;
+                        System.out.print(i + ". ");
+                        formatTeam(team);
+                    }
+                }
+            }
+            case 2 -> {
+                for (Team team : teams) {
+                    if (!team.isJunior()) {
+                        i++;
+                        System.out.print(i + ". ");
+                        formatTeam(team);
+                    }
+                }
             }
         }
     }
 
-    private void printMembersByMemberType(boolean isJunior) {
-        ArrayList<Member> members = controller.getMemberArrayList();
-        if (members.isEmpty()) {
-            System.out.println("There's no member(s) to display.");
+    private void formatTeam(Team team) {
+        if (team.getTeamName().isEmpty()) {
+            System.out.println(team.getTeamNumber() + " | Trainer: " + team.getTeamTrainer().getName() + " | Team member(s): " + team.getAllTeamMembers().size() + " | Is a junior team: " + team.isJunior());
             return;
         }
-        for (Member member : members) {
-            if (member.isJunior() == isJunior) {
-                System.out.println(formatMember(member));
-            }
-        }
+        System.out.println(team.getTeamNumber() + " | Name: " + team.getTeamName() + "| Trainer: " + team.getTeamTrainer().getName() + " | Team member(s): " + team.getAllTeamMembers().size() + " | Is a junior team: " + team.isJunior());
     }
 }
