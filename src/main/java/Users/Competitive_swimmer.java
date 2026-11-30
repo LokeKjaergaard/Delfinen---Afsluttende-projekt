@@ -24,20 +24,20 @@ public class Competitive_swimmer extends Member {
     public Competitive_swimmer(String name, LocalDate dateOfBirth, ActivityType activityType,
                                int UUID, List<Discipline> disciplines) {
         super(name, dateOfBirth, activityType, UUID);
-    }
 
-    public void addTime(Discipline discipline, BestTime time) {
-        disciplineBestime.put(discipline, time); // gem
 
         if (disciplines == null || disciplines.isEmpty()) {
             throw new IllegalArgumentException("A competitive swimmer must have at least one discipline");
         }
+
         this.disciplines = disciplines;
     }
+
 
     public List<Discipline> getDisciplines() {
         return disciplines;
     }
+
     public BestTime getBestTime(Discipline discipline) {
         return disciplineBestime.get(discipline); // hent (null hvis ingen)
     }
@@ -59,25 +59,27 @@ public class Competitive_swimmer extends Member {
                 return false;
             }
         }
+    }
+
     public void addCompetitionResult(CompetitionResult result) {
         competitionResults.add(result);
     }
 
     public ArrayList<CompetitionResult> getCompetitionResults() {
         return competitionResults;
-    }
+
     }
 
     public void addTime(Discipline discipline, BestTime newTime) {
         BestTime current = disciplineBestime.get(discipline); // den tid der er gemt nu (eller null)
 
         // Gem kun hvis der ikke er en tid endnu, ELLER hvis den nye er hurtigere
-        if (current == null || newTime.getBestTime() < current.getBestTime()) {
+        if (current == null || newTime.getBestTime(discipline) < current.getBestTime(discipline)) {
             disciplineBestime.put(discipline, newTime);
         }
     }
 }
-}
+
 
 
 

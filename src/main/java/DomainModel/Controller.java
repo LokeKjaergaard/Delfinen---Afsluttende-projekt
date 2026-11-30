@@ -52,12 +52,12 @@ public class Controller {
     }
 
     public boolean swimmerExists(int uuid) {
-        Member member = memberManager.findMember(uuid);
+        Member member = memberManager.findMemberByUUID(uuid);
         return member instanceof Competitive_swimmer;
     }
 
     public double getBestTime(int uuid, Discipline discipline) {
-        Member member = memberManager.findMember(uuid);
+        Member member = memberManager.findMemberByUUID(uuid);
 
         if (member instanceof Competitive_swimmer swimmer) {
             BestTime bestTime = swimmer.getBestTime(discipline);
