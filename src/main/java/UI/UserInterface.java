@@ -385,6 +385,11 @@ public class UserInterface {
         }
 
     private void promptListTeams() {
+        ArrayList<Team> teams = controller.getTeams();
+        if (teams.isEmpty()) {
+            System.out.println("There's no teams to display!");
+            return;
+        }
         while (true) {
             System.out.println("What teams do you want to see?");
             System.out.println("1. All teams");
@@ -396,7 +401,7 @@ public class UserInterface {
                 System.out.println("Not a valid choice, try again!");
                 continue;
             }
-            listTeams(controller.getTeams(), result);
+            listTeams(teams, result);
             return;
         }
     }
