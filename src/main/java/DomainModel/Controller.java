@@ -26,6 +26,7 @@ public class Controller {
         }
         fileHandler.loadTrainingResults(clubManager.getMemberArrayList());
         fileHandler.loadCompetitionResults(clubManager.getMemberArrayList());
+        fileHandler.loadPayments(clubManager.getMemberArrayList());
 
     }
 
@@ -37,6 +38,7 @@ public class Controller {
         fileHandler.saveMembers(clubManager.getMemberArrayList());
         fileHandler.saveTrainingResults(clubManager.getMemberArrayList());
         fileHandler.saveCompetitionResults(clubManager.getMemberArrayList());
+        fileHandler.savePayments(clubManager.getMemberArrayList());
 
     }
 

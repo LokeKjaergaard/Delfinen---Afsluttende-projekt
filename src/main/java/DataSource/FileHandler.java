@@ -10,12 +10,14 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import Membership.YearlyPayment;
 
 public class FileHandler {
     private final String fileName;
     private final String HEADER = "UUID;name;dateOfBirth;activityType;disciplines";
     private final String TRAINING_HEADER = "UUID;discipline;time;date";
     private final String COMPETITION_HEADER = "UUID;competitionName;date;discipline;placement;time";
+    private final String PAYMENT_HEADER = "UUID;year;amountOwed";
 
     public FileHandler(String fileName) {
         this.fileName = fileName;
@@ -93,6 +95,24 @@ public class FileHandler {
             }
         } catch (IOException e) {
             throw new IllegalStateException("Error saving competition results", e);
+        }
+    }
+
+    public void savePayments(List<Member> members) {
+        try (PrintWriter writer = new PrintWriter("payments.csv")) {
+            writer.println(PAYMENT_HEADER);
+
+            for (Member member : members) {
+                for (YearlyPayment payment : member.getPayments().getMissingPayments()) {
+                    writer.println(member.getUUID() + ";" + payment.getYear() + ";" + payment.getAmountOwed());
+                }
+            }
+
+            if (writer.checkError()) {
+                throw new IllegalStateException("Error writing payments");
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Error saving payments", e);
         }
     }
 
@@ -192,6 +212,60 @@ public class FileHandler {
             }
         } catch (IOException e) {
             throw new IllegalStateException("Error loading competition results", e);
+        }
+    }
+
+    public void loadPayments(List<Member> members) {
+        File file = new File("payments.csv");
+
+        if (!file.exists()) {
+            return;
+        }
+
+        try (Scanner scanner = new Scanner(file)) {
+
+            if (scanner.hasNextLine()) {
+                scanner.nextLine();
+            }
+
+            for (Member member : members) {
+                member.getPayments().clearMissingPayments();
+            }
+
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                String[] parts = line.split(";", -1);
+
+                if (parts.length != 3) {
+                    throw new IllegalStateException("Invalid payment data:" + line);
+                }
+
+                int uuid = Integer.parseInt(parts[0]);
+                int year = Integer.parseInt(parts[1]);
+                int amountOwed = Integer.parseInt(parts[2]);
+
+                if (amountOwed < 0) {
+                    throw new IllegalStateException("Invalid payment amount:" + line);
+                }
+
+                boolean found = false;
+
+                for (Member member : members) {
+                    if (member.getUUID() == uuid) {
+                        member.getPayments().addMissingPayment(year, amountOwed);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    throw new IllegalStateException("Could not find member with UUID" + uuid);
+                }
+            }
+            if (scanner.ioException() != null) {
+                throw new IllegalStateException("Error reading payments", scanner.ioException());
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Error loading payments", e);
         }
     }
 
