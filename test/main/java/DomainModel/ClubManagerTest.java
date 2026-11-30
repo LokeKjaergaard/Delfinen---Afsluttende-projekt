@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,7 +22,7 @@ class ClubManagerTest {
 
     @Test
     void testCreation() {
-        boolean result = clubManager.createMember("John", LocalDate.parse("2020-09-09"), ActivityType.PASSIVE);
+        boolean result = clubManager.createMember("John", LocalDate.parse("2020-09-09"), ActivityType.PASSIVE, new ArrayList<>());
         assertTrue(result);
         assertFalse(clubManager.getMemberArrayList().isEmpty());
         Member member = clubManager.getMemberArrayList().getFirst();
@@ -58,10 +59,10 @@ class ClubManagerTest {
 
     @Test
     void testFindMemberByName() {
-        memberManager.createMember("John", LocalDate.parse("2020-09-09"), ActivityType.PASSIVE);
-        memberManager.createMember("Jane", LocalDate.parse("2008-07-01"), ActivityType.COMPETITIVE);
+        clubManager.createMember("John", LocalDate.parse("2020-09-09"), ActivityType.PASSIVE, new ArrayList<>());
+        clubManager.createMember("Jane", LocalDate.parse("2008-07-01"), ActivityType.PASSIVE, new ArrayList<>());
 
-        Member result = memberManager.findMemberByName("John");
+        Member result = clubManager.findMemberByName("John");
 
         assertNotNull(result);
         assertEquals("John", result.getName());
@@ -72,7 +73,7 @@ class ClubManagerTest {
 
     @Test
     void testGetMembers() {
-        assertNotNull(memberManager.getMemberArrayList());
+        assertNotNull(clubManager.getMemberArrayList());
     }
 
 }
