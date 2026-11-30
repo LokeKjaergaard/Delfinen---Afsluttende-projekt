@@ -47,6 +47,7 @@ public class UserInterface {
         System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
         System.out.println("- add competition result - registers a competition result");
         System.out.println("- fees - lists all members and their annual membership fees");
+        System.out.println("- show teams - Show all teams, you can choose between viewing only senior or junior teams");
         System.out.println("- exit - terminates the program");
     }
 
