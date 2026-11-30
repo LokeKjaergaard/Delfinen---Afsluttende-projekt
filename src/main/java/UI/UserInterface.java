@@ -31,6 +31,7 @@ public class UserInterface {
                 case "add competition result" -> registerCompetitionResult();
                 case "show teams" -> promptListTeams();
                 case "exit" -> {
+                    controller.saveData();
                     return;
                 }
                 default -> System.out.println("Invalid action!");
@@ -121,6 +122,14 @@ public class UserInterface {
         }
     }
 
+    public String formatMember(Member member) {
+        String name = member.getName();
+        int age = member.getAge(LocalDate.now());
+        int uuid = member.getUUID();
+        Member_type memberType = member.getMemberType();
+        ActivityType activityType = member.getActivityType();
+        return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
+    }
     private static String awaitInput(Scanner scanner, String text) {
         // Await player input
         System.out.println();
@@ -144,6 +153,7 @@ public class UserInterface {
         }
     }
 
+
     private static boolean awaitInputBool(Scanner scanner, String text) {
         while (true) {
             String input = awaitInput(scanner, text + " (type yes/no)").toLowerCase();
@@ -160,14 +170,6 @@ public class UserInterface {
         }
     }
 
-    public String formatMember(Member member) {
-        String name = member.getName();
-        int age = member.getAge(LocalDate.now());
-        int uuid = member.getUUID();
-        Member_type memberType = member.getMemberType();
-        ActivityType activityType = member.getActivityType();
-        return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
-    }
 
     private Discipline parseDiscipline(Scanner scanner) {
         while (true) {
@@ -312,6 +314,14 @@ public class UserInterface {
         double time = awaitInputDouble(scanner, "Time in seconds (e.g. 32.45)?");
         LocalDate date = promptLocalDateFromString(1, "Enter the date of the time");
 
+        if (!controller.swimmerExists(uuid)) {
+            System.out.println("No competitive swimmer with that UUID");
+        } else if (controller.addTime(uuid, discipline, time, date)) {
+            System.out.println("New best time!");
+        } else {
+            System.out.println("the time was not better than " +
+                    controller.getBestTime(uuid, discipline));
+        }
         if (controller.addTime(uuid, discipline, time, date)) {
             System.out.println("Time registered");
         } else System.out.println("Time not registered (unknown UUID or not faster than current best time)");

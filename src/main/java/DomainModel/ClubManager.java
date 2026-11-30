@@ -6,7 +6,6 @@ import Users.ActivityType;
 import Users.Competitive_swimmer;
 import Users.Member;
 
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,10 +19,10 @@ public class ClubManager {
 
     private int nextTeamNum = 0;
 
-    public ArrayList<Member> getCompetitiveSwimmers(){
+    public ArrayList<Member> getCompetitiveSwimmers() {
         ArrayList<Member> competitiveSwimmers = new ArrayList<>();
-        for(Member member : memberArrayList){
-            if (member instanceof Competitive_swimmer){
+        for (Member member : memberArrayList) {
+            if (member instanceof Competitive_swimmer) {
                 competitiveSwimmers.add(member);
             }
         }
@@ -47,6 +46,16 @@ public class ClubManager {
             member = new Member(name, dateOfBirth, activityType, uuid);
         }
         return memberArrayList.add(member);
+    }
+
+    public boolean loadMember(Member member) {
+        if (member == null || UUIDArrayList.contains(member.getUUID())) {
+            return false;
+        }
+
+        UUIDArrayList.add(member.getUUID());
+        memberArrayList.add(member);
+        return true;
     }
 
     public boolean deleteMember(Member member) {

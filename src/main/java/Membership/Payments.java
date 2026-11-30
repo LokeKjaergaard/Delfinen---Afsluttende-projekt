@@ -1,5 +1,6 @@
 package Membership;
 
+import java.time.Year;
 import java.util.ArrayList;
 
 public class Payments {
@@ -10,6 +11,14 @@ public class Payments {
     public void addMissingPayment(int year, int amountOwed) {
         missingPayments.add(new YearlyPayment(year, amountOwed));
 
+    }
+
+    public ArrayList<YearlyPayment> getMissingPayments() {
+        return new ArrayList<>(missingPayments);
+    }
+
+    public void clearMissingPayments() {
+        missingPayments.clear();
     }
 
     public int getTotalOwed() {

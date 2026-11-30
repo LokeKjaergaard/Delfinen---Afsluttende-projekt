@@ -14,16 +14,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Controller {
-    private final FileHandler fileHandler = new FileHandler("temp.csv");
+    private final FileHandler fileHandler = new FileHandler("members.csv");
     private final ClubManager clubManager = new ClubManager();
     private boolean changed = false;
 
     public Controller() {
+        for (Member member : fileHandler.loadMembers()) {
+            if (!clubManager.loadMember(member)) {
+                throw new IllegalStateException("Could not load member" + member.getUUID());
+            }
+        }
+        fileHandler.loadTrainingResults(clubManager.getMemberArrayList());
+        fileHandler.loadCompetitionResults(clubManager.getMemberArrayList());
+        fileHandler.loadPayments(clubManager.getMemberArrayList());
 
     }
 
     public ArrayList<Member> getMemberArrayList() {
         return clubManager.getMemberArrayList();
+    }
+
+    public void saveData() {
+        fileHandler.saveMembers(clubManager.getMemberArrayList());
+        fileHandler.saveTrainingResults(clubManager.getMemberArrayList());
+        fileHandler.saveCompetitionResults(clubManager.getMemberArrayList());
+        fileHandler.savePayments(clubManager.getMemberArrayList());
+
     }
 
     public boolean createMember(String name, LocalDate dateOfBirth, ActivityType activityType, List<Discipline> disciplines) {
@@ -41,14 +57,34 @@ public class Controller {
         }
         return result;
     }
+
     public boolean addTime(int uuid, Discipline discipline, double time, LocalDate date) {
         Member member = clubManager.findMemberByUUID(uuid);
         if (member instanceof Competitive_swimmer swimmer) {
-            swimmer.addTime(discipline, new BestTime(time, date));
+            boolean result = swimmer.registerTrainingTime(discipline, date, time);
             changed = true;
-            return true;
+            return result;
         }
         return false;
+    }
+
+    public boolean swimmerExists(int uuid) {
+        Member member = memberManager.findMemberByUUID(uuid);
+        return member instanceof Competitive_swimmer;
+    }
+
+    public double getBestTime(int uuid, Discipline discipline) {
+        Member member = memberManager.findMemberByUUID(uuid);
+
+        if (member instanceof Competitive_swimmer swimmer) {
+            BestTime bestTime = swimmer.getBestTime(discipline);
+
+            if (bestTime != null) {
+                return bestTime.getBestTime(discipline);
+            }
+        }
+
+        return 0;
     }
 
     public boolean isCompetitiveSwimmer(int uuid) {
