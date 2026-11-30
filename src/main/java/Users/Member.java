@@ -14,7 +14,6 @@ public class Member {
     private LocalDate dateOfBirth;
     private final int UUID;
     private ActivityType activityType;
-    private Member_type memberType;
     private Team assignedTeam;
     private final Payments payments = new Payments();
 
@@ -29,7 +28,6 @@ public class Member {
         setName(name);
         setDateOfBirth(dateOfBirth);
         this.activityType = activityType;
-        setMemberType();
         this.UUID = UUID;
         payments.addMissingPayment(LocalDate.now().getYear(), calculateFee(LocalDate.now()));
     }
@@ -56,8 +54,10 @@ public class Member {
         return Period.between(dateOfBirth, referenceDate).getYears();
     }
 
-    public Member_type getMemberType() {
-        return memberType;
+    public Member_type getMemberType(LocalDate date) {
+        if (getAge(date) < 18) {
+            return Member_type.JUNIOR;
+        } else return Member_type.SENIOR;
     }
 
     public Payments getPayments() {return payments;}
@@ -65,13 +65,6 @@ public class Member {
 
     public Team getAssignedTeam() {
         return assignedTeam;
-    }
-
-    public boolean isJunior() {
-        return switch (memberType) {
-            case JUNIOR -> true;
-            case SENIOR -> false;
-        };
     }
 
     // Calculate annual fee
@@ -94,13 +87,6 @@ public class Member {
     }
 
     //setters
-    public void setMemberType() {
-        if (getAge(LocalDate.now()) < 18) {
-            this.memberType = Member_type.JUNIOR;
-        } else {
-            this.memberType = Member_type.SENIOR;
-        }
-    }
 
     public void setName(String name) {
         if (name.isEmpty()) {
@@ -124,7 +110,6 @@ public class Member {
             );
         }
         this.dateOfBirth = dateOfBirth;
-        setMemberType();
     }
 
     public void setActivityType(ActivityType activityType) {

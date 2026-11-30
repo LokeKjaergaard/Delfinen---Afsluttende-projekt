@@ -119,14 +119,14 @@ public class ClubManager {
 
         if (isJuniorTeam) {
             for (Member member : memberArrayList) {
-                if (member.getMemberType() == Member_type.JUNIOR) {
+                if (member.getMemberType(LocalDate.now()) == Member_type.JUNIOR) {
                     resultList.add(member);
                 }
             }
         }
         else {
             for (Member member : memberArrayList) {
-                if (member.getMemberType() == Member_type.SENIOR) {
+                if (member.getMemberType(LocalDate.now()) == Member_type.SENIOR) {
                     resultList.add(member);
                 }
             }

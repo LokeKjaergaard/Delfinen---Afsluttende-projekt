@@ -5,6 +5,7 @@ import Membership.Member_type;
 import Users.Member;
 
 import javax.swing.plaf.metal.MetalMenuBarUI;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Team {
@@ -130,7 +131,7 @@ public class Team {
         }
 
         for (Member member : members) {
-            if (member.getMemberType() != memberType) {
+            if (member.getMemberType(LocalDate.now()) != memberType) {
                 throw new IllegalArgumentException(
                         "Member(s) does not match new member type!"
                 );

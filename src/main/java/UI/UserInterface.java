@@ -126,7 +126,7 @@ public class UserInterface {
         String name = member.getName();
         int age = member.getAge(LocalDate.now());
         int uuid = member.getUUID();
-        Member_type memberType = member.getMemberType();
+        Member_type memberType = member.getMemberType(LocalDate.now());
         ActivityType activityType = member.getActivityType();
         return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
     }
