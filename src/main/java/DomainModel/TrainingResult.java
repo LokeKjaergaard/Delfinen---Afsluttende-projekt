@@ -1,4 +1,4 @@
-package Users;
+package DomainModel;
 
 import Activities.Discipline;
 

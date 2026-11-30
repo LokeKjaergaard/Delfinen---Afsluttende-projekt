@@ -4,11 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.time.LocalDate;
 import java.util.List;
 
-import Users.CompetitionResult;
-import Users.Competitive_swimmer;
-import Users.ActivityType;
+import DomainModel.CompetitionResult;
+import DomainModel.Competitive_swimmer;
+import DomainModel.ActivityType;
 import Activities.Discipline;
-import Users.BestTime;
+import DomainModel.BestTime;
 
 
 public class CompetitionResultTest {

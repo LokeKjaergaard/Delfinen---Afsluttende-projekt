@@ -1,7 +1,7 @@
 package DataSource;
 
 import Activities.Discipline;
-import Users.*;
+import DomainModel.*;
 
 import java.io.File;
 import java.io.IOException;

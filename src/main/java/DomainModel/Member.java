@@ -1,7 +1,5 @@
-package Users;
+package DomainModel;
 
-import DomainModel.Team;
-import Membership.Member_type;
 import Membership.Payments;
 
 import java.time.DateTimeException;

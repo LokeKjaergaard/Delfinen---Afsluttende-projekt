@@ -1,10 +1,7 @@
 package DomainModel;
 
 import Activities.Discipline;
-import Membership.Member_type;
-import Users.Member;
 
-import javax.swing.plaf.metal.MetalMenuBarUI;
 import java.time.LocalDate;
 import java.util.ArrayList;
 

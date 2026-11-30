@@ -1,16 +1,13 @@
 package Users;
 
+import DomainModel.ActivityType;
+import DomainModel.Member;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import DomainModel.Controller;
-import UI.UserInterface;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
 
 class MemberTest {
     private Member member;

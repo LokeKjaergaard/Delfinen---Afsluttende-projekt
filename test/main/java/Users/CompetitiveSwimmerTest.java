@@ -1,6 +1,9 @@
 package Users;
 
 import Activities.Discipline;
+import DomainModel.ActivityType;
+import DomainModel.BestTime;
+import DomainModel.Competitive_swimmer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;

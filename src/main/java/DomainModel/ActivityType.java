@@ -1,4 +1,4 @@
-package Users;
+package DomainModel;
 
 public enum ActivityType {
     PASSIVE,

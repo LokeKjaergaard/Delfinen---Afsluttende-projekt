@@ -2,12 +2,6 @@ package DomainModel;
 
 import Activities.Discipline;
 import DataSource.FileHandler;
-import Membership.Member_type;
-import Users.ActivityType;
-import Users.BestTime;
-import Users.Competitive_swimmer;
-import Users.Member;
-import Users.CompetitionResult;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

@@ -3,10 +3,10 @@ package UI;
 import Activities.Discipline;
 import DomainModel.Controller;
 import DomainModel.Team;
-import Membership.Member_type;
-import Users.ActivityType;
-import Users.Competitive_swimmer;
-import Users.Member;
+import DomainModel.Member_type;
+import DomainModel.ActivityType;
+import DomainModel.Competitive_swimmer;
+import DomainModel.Member;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
