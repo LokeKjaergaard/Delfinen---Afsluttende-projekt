@@ -33,4 +33,7 @@ public class BestTime {
         return date;
     }
 
+    public LocalDate getDate() {
+        return date;
+    }
 }
