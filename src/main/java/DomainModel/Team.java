@@ -14,6 +14,7 @@ public class Team {
     private ArrayList<Member> members;
     private Member_type memberType;
     private ArrayList<Discipline> disciplines;
+    private boolean isJunior;
 
     public Team(int teamNumber, ArrayList<Member> members, Member trainer, Member_type memberType) {
         setTeamNumber(teamNumber);
@@ -45,6 +46,10 @@ public class Team {
 
     public String getTeamName() {
         return teamName;
+    }
+
+    public boolean isJunior() {
+        return  isJunior;
     }
 
     public void setTeamNumber(int teamNumber) {
@@ -131,7 +136,10 @@ public class Team {
                 );
             }
         }
+        isJunior = memberType == Member_type.JUNIOR;
+
         this.memberType = memberType;
+
     }
 
     public void setTeamName(String teamName) {
