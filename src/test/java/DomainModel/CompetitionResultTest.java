@@ -1,14 +1,10 @@
-package main.java.Users;
+package DomainModel;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.time.LocalDate;
 import java.util.List;
 
-import DomainModel.CompetitionResult;
-import DomainModel.Competitive_swimmer;
-import DomainModel.ActivityType;
 import Activities.Discipline;
-import DomainModel.BestTime;
 
 
 public class CompetitionResultTest {

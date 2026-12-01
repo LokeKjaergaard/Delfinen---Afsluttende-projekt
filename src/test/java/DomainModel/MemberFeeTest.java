@@ -1,7 +1,5 @@
-package Users;
+package DomainModel;
 
-import DomainModel.ActivityType;
-import DomainModel.Member;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 
