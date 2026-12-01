@@ -7,6 +7,8 @@ import Membership.Member_type;
 import Users.ActivityType;
 import Users.Competitive_swimmer;
 import Users.Member;
+import Users.BestTime;
+import Users.CompetitionResult;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -29,6 +31,7 @@ public class UserInterface {
                 case "add time" -> addTime();
                 case "fees" -> showAnnualFees();
                 case "add competition result" -> registerCompetitionResult();
+                case "show results" -> showResults();
                 case "show teams" -> promptListTeams();
                 case "exit" -> {
                     controller.saveData();
@@ -47,6 +50,7 @@ public class UserInterface {
         System.out.println("- members - lists all current members");
         System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
         System.out.println("- add competition result - registers a competition result");
+        System.out.println("- show results - displays a swimmer's training and competition results");
         System.out.println("- fees - lists all members and their annual membership fees");
         System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
         System.out.println("- exit - terminates the program");
@@ -360,6 +364,67 @@ public class UserInterface {
             System.out.println(e.getMessage());
         }
     }
+
+    private void showResults() {
+        System.out.println("Showing swimmer results...");
+
+        boolean foundSwimmer = false;
+
+        for (Member m : controller.getMemberArrayList()) {
+            if (m instanceof Competitive_swimmer) {
+                System.out.println(m.getUUID() + " - " + m.getName());
+                foundSwimmer = true;
+            }
+        }
+
+        if (!foundSwimmer) {
+            System.out.println("No competitive swimmers registered");
+            return;
+
+        }
+        int uuid = awaitInputInt(scanner, "Swimmer UUID");
+
+        Competitive_swimmer swimmer = controller.getCompetitiveSwimmer(uuid);
+
+        if (swimmer == null) {
+            System.out.println("No competitive swimmer with that UUID");
+            return;
+        }
+        System.out.println("Results for: " + swimmer.getName());
+        System.out.println("\nBest training times:");
+
+        boolean foundTrainingResult = false;
+
+        for (Discipline discipline : swimmer.getDisciplines()) {
+            BestTime bestTime = swimmer.getBestTime(discipline);
+
+            if (bestTime != null) {
+                System.out.println(discipline + " | " + bestTime.getBestTime(discipline) + " sec | " + bestTime.getDate());
+
+                foundTrainingResult = true;
+            }
+        }
+
+        if (!foundTrainingResult) {
+            System.out.println("No training results registered");
+        }
+
+        System.out.println("\nCompetition results:");
+        if (swimmer.getCompetitionResults().isEmpty()) {
+            System.out.println("No competition results registered");
+        }
+
+        for (CompetitionResult result : swimmer.getCompetitionResults()) {
+            System.out.println("------------------------");
+            System.out.println("Competition: " + result.getCompetitionName());
+            System.out.println("Date: " + result.getDate());
+            System.out.println("Discipline: " + result.getDiscipline());
+            System.out.println("Placement: " + result.getPlacement());
+            System.out.println("Time: " + result.getTime() + " sec");
+        }
+
+    }
+
 
 
         private void registerPayment() {

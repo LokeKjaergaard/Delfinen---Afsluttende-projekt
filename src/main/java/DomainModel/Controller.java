@@ -92,6 +92,15 @@ public class Controller {
         return member instanceof Competitive_swimmer;
     }
 
+    public Competitive_swimmer getCompetitiveSwimmer(int uuid) {
+        Member member = clubManager.findMemberByUUID(uuid);
+
+        if (member instanceof Competitive_swimmer swimmer) {
+            return swimmer;
+        }
+        return null;
+    }
+
     public boolean addCompetitionResult(int uuid, String competitionName, LocalDate date, Discipline discipline, int placement, double time) {
         Member member = clubManager.findMemberByUUID(uuid);
         if (member instanceof Competitive_swimmer swimmer) {
