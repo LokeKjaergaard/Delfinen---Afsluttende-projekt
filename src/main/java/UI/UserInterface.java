@@ -420,7 +420,7 @@ public class UserInterface {
             BestTime bestTime = swimmer.getBestTime(discipline);
 
             if (bestTime != null) {
-                System.out.println(discipline + " | " + bestTime.getBestTime(discipline) + " sec | " + bestTime.getDate());
+                System.out.println(discipline + " | " + bestTime.getTime() + " sec | " + bestTime.getDate());
 
                 foundTrainingResult = true;
             }

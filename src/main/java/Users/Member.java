@@ -1,5 +1,6 @@
 package Users;
 
+import Activities.Discipline;
 import DomainModel.Team;
 import Membership.Member_type;
 import Membership.Payments;
@@ -7,6 +8,7 @@ import Membership.Payments;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.HashMap;
 
 
 public class Member {
@@ -139,4 +141,5 @@ public class Member {
     public void setAssignedTeam(Team assignedTeam) {
         this.assignedTeam = assignedTeam;
     }
+
 }

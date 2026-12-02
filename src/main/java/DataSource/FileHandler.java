@@ -64,7 +64,7 @@ public class FileHandler {
                         BestTime bestTime = swimmer.getBestTime(discipline);
 
                         if (bestTime != null) {
-                            writer.println(member.getUUID() + ";" + discipline.name() + ";" + bestTime.getBestTime(discipline) + ";" + bestTime.getDate());
+                            writer.println(member.getUUID() + ";" + discipline.name() + ";" + bestTime.getTime() + ";" + bestTime.getDate());
                         }
                     }
                 }

@@ -80,7 +80,7 @@ public class Controller {
             BestTime bestTime = swimmer.getBestTime(discipline);
 
             if (bestTime != null) {
-                return bestTime.getBestTime(discipline);
+                return bestTime.getTime();
             }
         }
 

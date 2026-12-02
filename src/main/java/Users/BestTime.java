@@ -22,7 +22,7 @@ public class BestTime {
 
     }
 
-    public double getBestTime(Discipline discipline) {
+    public double getTime() {
 
         return bestTime;
     }
@@ -36,4 +36,7 @@ public class BestTime {
     public LocalDate getDate() {
         return date;
     }
+
+
+
 }

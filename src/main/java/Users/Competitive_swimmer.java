@@ -50,7 +50,7 @@ public class Competitive_swimmer extends Member {
             addTime(discipline, newBestTime);
             return true;
         } else {
-            double oldTime = currentBestTime.getBestTime(discipline);
+            double oldTime = currentBestTime.getTime();
             if (time < oldTime) {
                 BestTime newBestTime = new BestTime(time, date);
                 addTime(discipline, newBestTime);
@@ -74,7 +74,7 @@ public class Competitive_swimmer extends Member {
         BestTime current = disciplineBestime.get(discipline); // den tid der er gemt nu (eller null)
 
         // Gem kun hvis der ikke er en tid endnu, ELLER hvis den nye er hurtigere
-        if (current == null || newTime.getBestTime(discipline) < current.getBestTime(discipline)) {
+        if (current == null || newTime.getTime() < current.getTime()) {
             disciplineBestime.put(discipline, newTime);
         }
     }
