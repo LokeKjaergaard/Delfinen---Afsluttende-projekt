@@ -1,8 +1,6 @@
 package DomainModel;
 
-import Activities.Discipline;
-import DomainModel.Team;
-import Membership.Member_type;
+
 import Membership.Payments;
 
 import java.time.DateTimeException;
