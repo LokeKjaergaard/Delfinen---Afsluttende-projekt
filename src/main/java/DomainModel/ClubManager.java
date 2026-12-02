@@ -2,10 +2,12 @@ package DomainModel;
 
 import Activities.Discipline;
 
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 
 public class ClubManager {
     private final ArrayList<Member> memberArrayList = new ArrayList<>();
@@ -140,6 +142,47 @@ public class ClubManager {
         return resultList;
     }
 
+    //method for getting the top list using the bubbleSort method call
+    public ArrayList<Competitive_swimmer> getTop5(Discipline discipline) {
+
+        ArrayList<Competitive_swimmer> swimmersWithTimes = new ArrayList<>();
+
+        for (Member member : memberArrayList) {
+            if (member instanceof Competitive_swimmer swimmer) {
+                BestTime bestTime = swimmer.getBestTime(discipline);
+                if (bestTime != null) {
+                    swimmersWithTimes.add(swimmer);
+
+                }
+            }
+        }
+        bubbleSort(swimmersWithTimes, discipline);
+
+        ArrayList<Competitive_swimmer> top5List = new ArrayList<>();
+
+        for (int i = 0; i < Math.min(5, swimmersWithTimes.size()) ; i++){
+            top5List.add(swimmersWithTimes.get(i));
+        }
+
+        return top5List;
+    }
 
 
+    //Bubble sort algoritme med temp variabel
+    private void bubbleSort(ArrayList<Competitive_swimmer> swimmerWithTimes, Discipline discipline) {
+
+        int size = swimmerWithTimes.size();
+
+        for (int i = 0; i < size - 1; i++) {
+
+            for (int j = 0; j < size - i - 1; j++) {
+                if (swimmerWithTimes.get(j).getBestTime(discipline).getTime() > swimmerWithTimes.get(j + 1).getBestTime(discipline).getTime()) {
+                    //              ↑ svømmer   ↑ BestTime-objekt       ↑ double
+                    Competitive_swimmer temp = swimmerWithTimes.get(j);
+                    swimmerWithTimes.set(j, swimmerWithTimes.get(j + 1));
+                    swimmerWithTimes.set(j + 1, temp);
+                }
+            }
+        }
+    }
 }

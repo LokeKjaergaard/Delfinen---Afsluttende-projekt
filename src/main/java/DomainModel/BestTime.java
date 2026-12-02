@@ -18,22 +18,17 @@ public class BestTime {
 
     }
 
-    public void SetBestTime(Discipline discipline) {
-
-    }
-
-    public double getBestTime(Discipline discipline) {
-
-        return bestTime;
-    }
+    public double getTime() {return bestTime;}
 
     //Todo ligenu med den her logik så kan man kun indtaste dato på selve dagen. og på det aktuelle tidspunkt skal evt ændres senere.
     public LocalDate setDate() {
 
         return date;
     }
-
     public LocalDate getDate() {
         return date;
     }
+
+
+
 }

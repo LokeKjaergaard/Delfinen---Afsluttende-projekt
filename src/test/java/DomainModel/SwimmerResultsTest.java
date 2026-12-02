@@ -7,6 +7,7 @@ import DomainModel.Competitive_swimmer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -40,7 +41,7 @@ public class SwimmerResultsTest {
         assertNotNull(result);
 
         //Tolerancen på 0.001 sekunder accepterer små afrundingsforskelle, da double ikke altid kan klare decimaltal helt præcist
-        assertEquals(32.45, result.getBestTime(Discipline.CRAWL), 0.001);
+        assertEquals(32.45, result.getTime(), 0.001);
 
         assertEquals(bestDate, result.getDate());
     }

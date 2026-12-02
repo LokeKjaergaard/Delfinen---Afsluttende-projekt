@@ -50,7 +50,7 @@ public class CompetitionResultTest {
         swimmer.addTime(Discipline.CRAWL, trainingTime);
         CompetitionResult result = new CompetitionResult("Danish Open", LocalDate.of(2026,11,20), Discipline.CRAWL, 1, 30.25);
         swimmer.addCompetitionResult(result);
-        assertEquals(32.45, swimmer.getBestTime(Discipline.CRAWL).getBestTime(Discipline.CRAWL));
+        assertEquals(32.45, swimmer.getBestTime(Discipline.CRAWL).getTime());
 
     }
 }

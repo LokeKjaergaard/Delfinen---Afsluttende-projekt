@@ -1,5 +1,6 @@
 package DomainModel;
 
+
 import Membership.Payments;
 
 import java.time.DateTimeException;
@@ -122,4 +123,5 @@ public class Member {
     public void setAssignedTeam(Team assignedTeam) {
         this.assignedTeam = assignedTeam;
     }
+
 }

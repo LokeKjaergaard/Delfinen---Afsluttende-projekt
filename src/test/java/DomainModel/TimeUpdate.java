@@ -28,7 +28,7 @@ public class TimeUpdate {
         swimmer.registerTrainingTime(Discipline.CRAWL, LocalDate.now(), 65.12);
         boolean result = swimmer.registerTrainingTime(Discipline.CRAWL, LocalDate.now(), 60.12);
         assertTrue(result);
-        assertEquals(60.12, swimmer.getBestTime(Discipline.CRAWL).getBestTime(Discipline.CRAWL));
+        assertEquals(60.12, swimmer.getBestTime(Discipline.CRAWL).getTime());
 
     }
 
@@ -37,7 +37,7 @@ public class TimeUpdate {
         swimmer.registerTrainingTime(Discipline.CRAWL, LocalDate.now(), 65.12);
         boolean result = swimmer.registerTrainingTime(Discipline.CRAWL, LocalDate.now(), 68.24);
         assertFalse(result);
-        assertEquals(65.12, swimmer.getBestTime(Discipline.CRAWL).getBestTime(Discipline.CRAWL));
+        assertEquals(65.12, swimmer.getBestTime(Discipline.CRAWL).getTime());
 
     }
 }
