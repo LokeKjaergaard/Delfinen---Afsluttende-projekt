@@ -29,6 +29,16 @@ public class ClubManager {
         return memberArrayList;
     }
 
+    public ArrayList<Member> getMembersInArrears() {
+        ArrayList<Member> arrears = new ArrayList<>();
+        for (Member member : memberArrayList) {
+            int owed = member.getPayments().getTotalOwed();
+            if (owed > 0) {
+                arrears.add(member);
+            }
+        }
+        return arrears;
+    }
     /**
      * Creates a new member, adds them to the memberArrayList and then remembers the UUID so it won't be used in the future.
      */
