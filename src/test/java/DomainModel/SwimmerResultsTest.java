@@ -1,9 +1,6 @@
 package DomainModel;
 
 import Activities.Discipline;
-import DomainModel.BestTime;
-import DomainModel.CompetitionResult;
-import DomainModel.Competitive_swimmer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
