@@ -1,4 +1,4 @@
-package Users;
+package DomainModel;
 
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;

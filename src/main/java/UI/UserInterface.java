@@ -3,12 +3,12 @@ package UI;
 import Activities.Discipline;
 import DomainModel.Controller;
 import DomainModel.Team;
-import Membership.Member_type;
-import Users.ActivityType;
-import Users.Competitive_swimmer;
-import Users.Member;
-import Users.BestTime;
-import Users.CompetitionResult;
+import DomainModel.Member_type;
+import DomainModel.ActivityType;
+import DomainModel.Competitive_swimmer;
+import DomainModel.Member;
+import DomainModel.BestTime;
+import DomainModel.CompetitionResult;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -134,7 +134,7 @@ public class UserInterface {
         String name = member.getName();
         int age = member.getAge(LocalDate.now());
         int uuid = member.getUUID();
-        Member_type memberType = member.getMemberType();
+        Member_type memberType = member.getMemberType(LocalDate.now());
         ActivityType activityType = member.getActivityType();
         return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
     }

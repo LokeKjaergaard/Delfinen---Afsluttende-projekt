@@ -1,6 +1,6 @@
 package ComparatorClasses;
 
-import Users.Member;
+import DomainModel.Member;
 
 import java.time.LocalDate;
 import java.util.Comparator;

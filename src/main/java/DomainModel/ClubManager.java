@@ -107,7 +107,7 @@ public class ClubManager {
     }
 
     public boolean createTeam(ArrayList<Member> members, Member trainer, Member_type memberType) {
-        boolean result = teams.add(new Team(nextTeamNum, members, trainer, memberType));
+        boolean result = teams.add(new Team(nextTeamNum, members, trainer, memberType ));
         nextTeamNum++;
         return result;
     }
@@ -121,13 +121,14 @@ public class ClubManager {
 
         if (isJuniorTeam) {
             for (Member member : memberArrayList) {
-                if (member.getMemberType() == Member_type.JUNIOR) {
+                if (member.getMemberType(LocalDate.now()) == Member_type.JUNIOR) {
                     resultList.add(member);
                 }
             }
-        } else {
+        }
+        else {
             for (Member member : memberArrayList) {
-                if (member.getMemberType() == Member_type.SENIOR) {
+                if (member.getMemberType(LocalDate.now()) == Member_type.SENIOR) {
                     resultList.add(member);
                 }
             }

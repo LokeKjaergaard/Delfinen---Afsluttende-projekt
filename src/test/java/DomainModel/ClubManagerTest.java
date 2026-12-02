@@ -1,8 +1,6 @@
 package DomainModel;
 
 import Activities.Discipline;
-import Users.ActivityType;
-import Users.Member;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
