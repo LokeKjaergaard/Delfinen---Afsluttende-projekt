@@ -7,6 +7,8 @@ import DomainModel.Member_type;
 import DomainModel.ActivityType;
 import DomainModel.Competitive_swimmer;
 import DomainModel.Member;
+import DomainModel.BestTime;
+import DomainModel.CompetitionResult;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -28,7 +30,10 @@ public class UserInterface {
                 case "members" -> listMembers();
                 case "add time" -> addTime();
                 case "fees" -> showAnnualFees();
+                case "arrears" -> viewArrears();
+                case "register payment" -> registerPayment();
                 case "add competition result" -> registerCompetitionResult();
+                case "show results" -> showResults();
                 case "show teams" -> promptListTeams();
                 case "exit" -> {
                     controller.saveData();
@@ -47,9 +52,12 @@ public class UserInterface {
         System.out.println("- members - lists all current members");
         System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
         System.out.println("- add competition result - registers a competition result");
+        System.out.println("- show results - displays a swimmer's training and competition results");
         System.out.println("- fees - lists all members and their annual membership fees");
         System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
         System.out.println("- exit - terminates the program");
+        System.out.println("- arrears - displays members with outstanding payments");
+        System.out.println("- register payment - registers a member payment");
     }
 
     private ActivityType parseActivityType() {
@@ -130,6 +138,7 @@ public class UserInterface {
         ActivityType activityType = member.getActivityType();
         return uuid + " | " + name + " | " + age + " | " + memberType + " | " + activityType;
     }
+
     private static String awaitInput(Scanner scanner, String text) {
         // Await player input
         System.out.println();
@@ -302,6 +311,22 @@ public class UserInterface {
         }
     }
 
+    private void viewArrears() {
+        int arrearsCount = 0;
+        ArrayList<Member> members = controller.getMemberArrayList();
+        for (Member member : members) {
+            int amountOwed = member.getPayments().getTotalOwed();
+            if (amountOwed > 0) {
+                System.out.println(member.getUUID() + "_" + member.getName() + "_" + amountOwed + "kr");
+                arrearsCount++;
+            }
+
+        }
+        if (arrearsCount == 0) {
+            System.out.println("No members have outstanding payments.");
+        }
+    }
+
     private void addTime() {
         System.out.println("Registering a new time...");
         for (Member m : controller.getMemberArrayList()) {
@@ -361,28 +386,88 @@ public class UserInterface {
         }
     }
 
+    private void showResults() {
+        System.out.println("Showing swimmer results...");
 
-        private void registerPayment() {
-            System.out.println("Registering a payment...");
+        boolean foundSwimmer = false;
 
-            // 1. Vis medlemmer og hvad de skylder
-            for (Member m : controller.getMemberArrayList()) {
-                System.out.println(m.getUUID() + " - " + m.getName() + " - owes " + m.getPayments().getTotalOwed() + " kr.");
-            }
-
-            // 2. Spørg kassereren
-            int uuid = awaitInputInt(scanner, "Input user ID");
-            int amount = awaitInputInt(scanner, "Input payment amount");
-
-            // 3. Kald controlleren og håndtér resultatet
-            try {
-                int surplus = controller.registerPayment(uuid, amount);
-                // skriv en besked: betaling registreret
-                // hvis surplus er større end 0: skriv hvor meget medlemmet skal have tilbage
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+        for (Member m : controller.getMemberArrayList()) {
+            if (m instanceof Competitive_swimmer) {
+                System.out.println(m.getUUID() + " - " + m.getName());
+                foundSwimmer = true;
             }
         }
+
+        if (!foundSwimmer) {
+            System.out.println("No competitive swimmers registered");
+            return;
+
+        }
+        int uuid = awaitInputInt(scanner, "Swimmer UUID");
+
+        Competitive_swimmer swimmer = controller.getCompetitiveSwimmer(uuid);
+
+        if (swimmer == null) {
+            System.out.println("No competitive swimmer with that UUID");
+            return;
+        }
+        System.out.println("Results for: " + swimmer.getName());
+        System.out.println("\nBest training times:");
+
+        boolean foundTrainingResult = false;
+
+        for (Discipline discipline : swimmer.getDisciplines()) {
+            BestTime bestTime = swimmer.getBestTime(discipline);
+
+            if (bestTime != null) {
+                System.out.println(discipline + " | " + bestTime.getBestTime(discipline) + " sec | " + bestTime.getDate());
+
+                foundTrainingResult = true;
+            }
+        }
+
+        if (!foundTrainingResult) {
+            System.out.println("No training results registered");
+        }
+
+        System.out.println("\nCompetition results:");
+        if (swimmer.getCompetitionResults().isEmpty()) {
+            System.out.println("No competition results registered");
+        }
+
+        for (CompetitionResult result : swimmer.getCompetitionResults()) {
+            System.out.println("------------------------");
+            System.out.println("Competition: " + result.getCompetitionName());
+            System.out.println("Date: " + result.getDate());
+            System.out.println("Discipline: " + result.getDiscipline());
+            System.out.println("Placement: " + result.getPlacement());
+            System.out.println("Time: " + result.getTime() + " sec");
+        }
+
+    }
+
+
+    private void registerPayment() {
+        System.out.println("Registering a payment...");
+
+        // 1. Vis medlemmer og hvad de skylder
+        for (Member m : controller.getMemberArrayList()) {
+            System.out.println(m.getUUID() + " - " + m.getName() + " - owes " + m.getPayments().getTotalOwed() + " kr.");
+        }
+
+        // 2. Spørg kassereren
+        int uuid = awaitInputInt(scanner, "Input user ID");
+        int amount = awaitInputInt(scanner, "Input payment amount");
+
+        // 3. Kald controlleren og håndtér resultatet
+        try {
+            int surplus = controller.registerPayment(uuid, amount);
+            // skriv en besked: betaling registreret
+            // hvis surplus er større end 0: skriv hvor meget medlemmet skal have tilbage
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
 
     private void promptListTeams() {
         ArrayList<Team> teams = controller.getTeams();
@@ -397,7 +482,7 @@ public class UserInterface {
             System.out.println("3. only ");
             int result = awaitInputInt(scanner, "Input a choice as seen on the text above");
             result--;
-            if (result < 0 || result > 2){
+            if (result < 0 || result > 2) {
                 System.out.println("Not a valid choice, try again!");
                 continue;
             }
@@ -408,7 +493,7 @@ public class UserInterface {
 
     /**
      *
-     * @param teams the list of teams to go through
+     * @param teams  the list of teams to go through
      * @param action 0 = all teams, 1 = junior only, 2 = senior only
      */
 
