@@ -113,8 +113,26 @@ public class Controller {
         return clubManager.getTeams();
     }
 
-    public boolean createTeam(ArrayList<Member> members, Member trainer, Member_type memberType) {
-        return clubManager.createTeam(members, trainer, memberType);
+    public ArrayList<Trainer> getTrainers() {
+        return clubManager.getTrainers();
+    }
+
+    public Trainer getTrainerById(int id) {
+        return clubManager.getTrainerById(id);
+    }
+
+    public Trainer createTrainer(String name) {
+        Trainer trainer = clubManager.createTrainer(name);
+        changed = true;
+        return trainer;
+    }
+
+    public boolean createTeam(String teamName, ArrayList<Member> members, Trainer trainer, Member_type memberType) {
+        boolean result = clubManager.createTeam(teamName, members, trainer, memberType);
+        if (result) {
+            changed = true;
+        }
+        return result;
     }
 
 
