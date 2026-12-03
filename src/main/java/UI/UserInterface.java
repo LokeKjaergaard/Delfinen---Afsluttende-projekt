@@ -27,7 +27,7 @@ public class UserInterface {
         controller.loadAll();
         while (true) {
             System.out.println();
-            System.out.println("- Main menu - ");
+            printTextWithBorder("Main menu");
             System.out.println("Type 'help' for commands.");
             String input = awaitInput(scanner, "Please make your choice.").toLowerCase();
             switch (input) {
@@ -63,9 +63,9 @@ public class UserInterface {
     }
 
     // PLEASE: write any new commands in this section!
-    private static void printHelp() {
+    private void printHelp() {
         System.out.println();
-        System.out.println("Possible commands:");
+        printTextWithBorder("Possible commands");
         System.out.println("-|- create -|-");
         System.out.println("- create - creates a new member to the database.");
         System.out.println("- create team - creates a new team, which prompts you to fill out its info");
@@ -690,5 +690,18 @@ public class UserInterface {
         int id = trainer.getId();
 
         System.out.println(id + "|" + name);
+    }
+
+    public void printTextWithBorder(String text){
+        String border = "";
+        int length = text.length();
+
+        for (int i = 0; i < length; i++){
+            border += "-";
+        }
+        border = ("*-" + border + "-*");
+        System.out.println(border);
+        System.out.println("| " + text + " |");
+        System.out.println(border);
     }
 }
