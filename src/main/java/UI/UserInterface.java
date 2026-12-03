@@ -26,7 +26,9 @@ public class UserInterface {
     public void startUI() throws FileNotFoundException {
         controller.loadAll();
         while (true) {
-            printHelp();
+            System.out.println();
+            System.out.println("- Main menu - ");
+            System.out.println("Type 'help' for commands.");
             String input = awaitInput(scanner, "Please make your choice.").toLowerCase();
             switch (input) {
                 case "create" -> createMember();
@@ -41,6 +43,7 @@ public class UserInterface {
                 case "show teams" -> promptListTeams();
                 case "add member to team" -> addSingleMemberToTeam();
                 case "show top5" -> showTop5();
+                case "help" -> printHelp();
                 case "exit" -> {
                     exitMsg();
                     return;
