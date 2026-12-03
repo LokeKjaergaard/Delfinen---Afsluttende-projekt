@@ -71,6 +71,7 @@ public class UserInterface {
         System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
         System.out.println("- add competition result - registers a competition result");
         System.out.println("- register payment - registers a member payment");
+        System.out.println("- add member to team - adds a single member to a team of choice");
 
         System.out.println("-|- show -|-");
         System.out.println("- members - lists all current members");
