@@ -43,6 +43,7 @@ public class UserInterface {
                 case "show teams" -> promptListTeams();
                 case "add member to team" -> addSingleMemberToTeam();
                 case "show top5" -> showTop5();
+                case "show trainers" -> showTrainers();
                 case "help" -> printHelp();
                 case "exit" -> {
                     exitMsg();
@@ -639,14 +640,13 @@ public class UserInterface {
         }
     }
 
-    private boolean addSingleMemberToTeam() {
+    private void addSingleMemberToTeam() {
         Team teamToChange = promptTeamById();
         Member memberToAdd = promptSingleMember();
         boolean result = controller.addMemberToTeam(teamToChange, memberToAdd);
         if (result) {
             System.out.println(memberToAdd.getName() + " is added to the team.");
         } else System.out.println("Member could not be added to the team.");
-        return result;
     }
 
     private Team promptTeamById() {
@@ -663,14 +663,14 @@ public class UserInterface {
     }
 
     private Member promptSingleMember() {
-        Member memberToAdd = null;
         while (true) {
             listMembers();
             int input = awaitInputInt(scanner, "enter the UUID of the user to add to the team");
 
-            memberToAdd = controller.getMemberByUUID(input);
+            Member memberToAdd = controller.getMemberByUUID(input);
             if (memberToAdd == null) {
                 System.out.println("Member of UUID:" + input + " was not found.");
+                continue;
             }
             return memberToAdd;
         }
