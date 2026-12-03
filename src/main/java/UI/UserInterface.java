@@ -10,6 +10,8 @@ import DomainModel.Competitive_swimmer;
 import DomainModel.Member;
 import DomainModel.BestTime;
 import DomainModel.CompetitionResult;
+import Users.User;
+import Users.UserAccess;
 
 import java.io.FileNotFoundException;
 import java.time.DateTimeException;
@@ -22,12 +24,85 @@ import java.util.concurrent.CancellationException;
 public class UserInterface {
     private final Scanner scanner = new Scanner(System.in);
     private final Controller controller = new Controller();
+    private User activeUser;
 
-    public void startUI() throws FileNotFoundException {
+    private final User admin = new User(1, "admin", UserAccess.ADMIN);
+    private final User ceo = new User(2, "ceo", UserAccess.CEO);
+    private final User trainer = new User(3, "trainer", UserAccess.TRAINER);
+    private final User finanser = new User(4, "finanser", UserAccess.FINANSER);
+
+    boolean isLoaded = false;
+
+    public UserInterface() throws FileNotFoundException {
         controller.loadAll();
+    }
+
+    public void welcomeScreen() throws FileNotFoundException {
         while (true) {
             System.out.println();
-            printTextWithBorder("Main menu");
+            printTextWithBorder("Welcome");
+            System.out.println("Please select a user");
+            System.out.println("login <user> | exit | new user");
+
+            System.out.println("- Admin - all tools available");
+            System.out.println("- CEO - member management and trainer management");
+            System.out.println("- Trainer - member, teams and time result management");
+            System.out.println("- Finanser - financing");
+
+            String[] inputRaw = awaitInput(scanner, "").split(" ", 2);
+            String command = inputRaw[0].toLowerCase();
+            String arg;
+
+            switch (command) {
+                case "login" -> {
+                    arg = inputRaw[1].toLowerCase();
+                    switch (arg) {
+                        case "admin" -> login(admin);
+                        case "ceo" -> login(ceo);
+                        case "trainer" -> login(trainer);
+                        case "finanser" -> login(finanser);
+                        default -> System.out.println("That user does not exit!");
+                    }
+                }
+                case "exit" -> {
+                    exitMsg();
+                    return;
+                }
+                case "new" -> {
+                    arg = inputRaw[1].toLowerCase();
+                    switch (arg) {
+                        case "user" -> System.out.println("Unimplemented!");
+                        default -> System.out.println("Unknown command");
+                    }
+                }
+                default -> System.out.println("Unknown command!");
+            }
+        }
+    }
+
+    private void login(User user) throws FileNotFoundException {
+        activeUser = user;
+        System.out.println("Logged in as '" + activeUser.getUsername() + "'.");
+        switch (activeUser.getAccess()) {
+            case ADMIN -> startUIAdmin();
+            case CEO -> System.out.println("Unimplemented");
+            case TRAINER -> System.out.println("Unimplemented");
+            case FINANSER -> System.out.println("Unimplemented");
+        }
+    }
+
+    private void logout() {
+        System.out.println("Signing out. Goodbye!");
+        activeUser = null;
+    }
+
+    private void startUIAdmin() throws FileNotFoundException {
+        while (true) {
+            if (activeUser == null) {
+                return;
+            }
+            System.out.println();
+            printTextWithBorder("ADMIN Main menu");
             System.out.println("Type 'help' for commands.");
             String input = awaitInput(scanner, "Please make your choice.").toLowerCase();
             switch (input) {
@@ -45,10 +120,7 @@ public class UserInterface {
                 case "show top5" -> showTop5();
                 case "show trainers" -> showTrainers();
                 case "help" -> printHelp();
-                case "exit" -> {
-                    exitMsg();
-                    return;
-                }
+                case "logout" -> logout();
                 default -> System.out.println("Invalid action!");
             }
         }
