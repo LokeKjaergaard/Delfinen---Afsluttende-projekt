@@ -61,16 +61,22 @@ public class UserInterface {
     private static void printHelp() {
         System.out.println();
         System.out.println("Possible commands:");
+        System.out.println("-|- create -|-");
         System.out.println("- create - creates a new member to the database.");
-        System.out.println("- members - lists all current members");
+        System.out.println("- create team - creates a new team, which prompts you to fill out its info");
         System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
         System.out.println("- add competition result - registers a competition result");
+        System.out.println("- register payment - registers a member payment");
+
+        System.out.println("-|- show -|-");
+        System.out.println("- members - lists all current members");
+        System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
         System.out.println("- show results - displays a swimmer's training and competition results");
         System.out.println("- fees - lists all members and their annual membership fees");
-        System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
-        System.out.println("- exit - terminates the program");
         System.out.println("- arrears - displays members with outstanding payments");
-        System.out.println("- register payment - registers a member payment");
+
+        System.out.println("-|- program -|-");
+        System.out.println("- exit - saves data and then closes the program");
     }
 
     private ActivityType parseActivityType() {
