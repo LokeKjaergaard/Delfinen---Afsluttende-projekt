@@ -561,15 +561,15 @@ public class UserInterface {
         System.out.println(team.getTeamNumber() + " | Name: " + team.getTeamName() + "| Trainer: " + team.getTeamTrainer().getName() + " | Team member(s): " + team.getAllTeamMembers().size() + " | Is a junior team: " + team.isJunior());
     }
 
-    private void showTop5(){
+    private void showTop5() {
         Discipline discipline = parseDiscipline(scanner);
         ArrayList<Competitive_swimmer> top5 = controller.getDisciplineBestTime(discipline);
 
-        if (top5.isEmpty()){
+        if (top5.isEmpty()) {
             System.out.println("There are no times for this discipline");
 
         } else {
-            for (int i = 0; i < top5.size(); i++){
+            for (int i = 0; i < top5.size(); i++) {
 
                 Competitive_swimmer swimmer = top5.get(i);
                 System.out.println("Nr. " + (i + 1) + " " + swimmer.getName() + " | " + swimmer.getBestTime(discipline).getTime() + " sec | ");
