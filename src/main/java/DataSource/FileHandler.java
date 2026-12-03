@@ -22,19 +22,20 @@ public class FileHandler {
     private final String COMPETITION_HEADER = "UUID;competitionName;date;discipline;placement;time";
     private final String PAYMENT_HEADER = "UUID;year;amountOwed";
     private final String TEAMS_HEADER = "name;id;memberType;trainer;memberUUID;discipline(s)";
-
     private final String TRAINERS_HEADER = "id;name";
+
     private final String trainerFile = "trainers.csv";
     private final String teamFile = "teams.csv";
     private final String memberFile = "members.csv";
     private final String paymentsFile = "payments.csv";
-    private final String trainingFile = "trainingResults.csv";
+    private final String trainingFile = "training_results.csv";
+    private final String competitionFile = "competition_results.csv";
 
     private int skippedLineCount;
 
     public void saveMembers(List<Member> members) throws FileNotFoundException {
 
-        try (PrintStream writer = new PrintStream("members.csv")) {
+        try (PrintStream writer = new PrintStream(memberFile)) {
             writer.println(HEADER);
 
             for (Member member : members) {
@@ -64,7 +65,7 @@ public class FileHandler {
     }
 
     public void saveTrainingResults(List<Member> members) throws FileNotFoundException {
-        try (PrintStream writer = new PrintStream("training_results.csv")) {
+        try (PrintStream writer = new PrintStream(trainingFile)) {
             writer.println(TRAINING_HEADER);
 
             for (Member member : members) {
@@ -129,7 +130,7 @@ public class FileHandler {
     }
 
     public void saveCompetitionResults(List<Member> members) throws FileNotFoundException {
-        try (PrintStream writer = new PrintStream("competition_results.csv")) {
+        try (PrintStream writer = new PrintStream(competitionFile)) {
             writer.println(COMPETITION_HEADER);
 
             for (Member member : members) {
@@ -215,7 +216,7 @@ public class FileHandler {
     }
 
     public void loadCompetitionResults(List<Member> members) {
-        File file = new File("competition_results.csv");
+        File file = new File(competitionFile);
 
         if (!file.exists()) {
             return;
@@ -470,9 +471,8 @@ public class FileHandler {
         return output;
     }
 
-    public ArrayList<Team> loadTeams(ArrayList<Team> outTeamList, Controller controller) throws FileNotFoundException {
+    public void loadTeams(ArrayList<Team> outTeamList, Controller controller) throws FileNotFoundException {
         Scanner fileScanner = new Scanner(new File(teamFile));
-        ArrayList<Team> teams = new ArrayList<>();
         boolean isHeader = true;
         while (fileScanner.hasNextLine()) {
             String line = fileScanner.nextLine();
@@ -484,11 +484,9 @@ public class FileHandler {
             if (team == null) {
                 skippedLineCount++;
             } else {
-                teams.add(team);
                 outTeamList.add(team);
             }
         }
         fileScanner.close();
-        return teams;
     }
 }
