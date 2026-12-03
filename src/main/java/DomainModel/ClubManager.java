@@ -135,6 +135,12 @@ public class ClubManager {
         return result;
     }
 
+    public void syncNextTeamNum() {
+        for (Team team : teams) {
+            nextTeamNum = Math.max(nextTeamNum, team.getTeamNumber() + 1);
+        }
+    }
+
     public boolean deleteTeam(Team team) {
         return teams.remove(team);
     }
@@ -148,8 +154,7 @@ public class ClubManager {
                     resultList.add(member);
                 }
             }
-        }
-        else {
+        } else {
             for (Member member : memberArrayList) {
                 if (member.getMemberType(LocalDate.now()) == Member_type.SENIOR) {
                     resultList.add(member);
@@ -159,6 +164,14 @@ public class ClubManager {
         return resultList;
     }
 
+    public Team getSingleTeamById(int id) {
+        for (Team team : teams) {
+            if (team.getTeamNumber() == id) {
+                return team;
+            }
+        }
+        return null;
+    }
 
 
 }

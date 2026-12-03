@@ -3,16 +3,17 @@ package DomainModel;
 import Activities.Discipline;
 import DataSource.FileHandler;
 
+import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Controller {
-    private final FileHandler fileHandler = new FileHandler("members.csv");
+    private final FileHandler fileHandler = new FileHandler();
     private final ClubManager clubManager = new ClubManager();
     private boolean changed = false;
 
-    public Controller() {
+    public void loadAll() throws FileNotFoundException {
         for (Member member : fileHandler.loadMembers()) {
             if (!clubManager.loadMember(member)) {
                 throw new IllegalStateException("Could not load member" + member.getUUID());
@@ -28,11 +29,17 @@ public class Controller {
         return clubManager.getMemberArrayList();
     }
 
-    public void saveData() {
-        fileHandler.saveMembers(clubManager.getMemberArrayList());
-        fileHandler.saveTrainingResults(clubManager.getMemberArrayList());
-        fileHandler.saveCompetitionResults(clubManager.getMemberArrayList());
-        fileHandler.savePayments(clubManager.getMemberArrayList());
+    public boolean saveData() throws FileNotFoundException {
+        if (changed) {
+            fileHandler.saveMembers(clubManager.getMemberArrayList());
+            fileHandler.saveTrainingResults(clubManager.getMemberArrayList());
+            fileHandler.saveCompetitionResults(clubManager.getMemberArrayList());
+            fileHandler.savePayments(clubManager.getMemberArrayList());
+            fileHandler.saveTrainers(clubManager.getTrainers());
+            fileHandler.saveTeams(clubManager.getTeams());
+            return true;
+        }
+        return false;
 
     }
 
@@ -146,5 +153,29 @@ public class Controller {
         int surplus = member.getPayments().registerPayment(paymentAmount);
         changed = true;
         return surplus;
+    }
+
+    public Member getMemberByUUID(int uuid) {
+        return clubManager.findMemberByUUID(uuid);
+    }
+
+    public boolean addMemberToTeam(Team team, Member member) {
+        boolean result = team.addMember(member);
+        if (result) {
+            changed = true;
+        }
+        return result;
+    }
+
+    public boolean removeMemberFromTeam(Team team, Member member) {
+        boolean result = team.removeMember(member);
+        if (result) {
+            changed = true;
+        }
+        return result;
+    }
+
+    public Team getTeamById(int id) {
+        return clubManager.getSingleTeamById(id);
     }
 }
