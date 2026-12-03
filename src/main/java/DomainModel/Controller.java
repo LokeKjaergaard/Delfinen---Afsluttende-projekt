@@ -23,6 +23,15 @@ public class Controller {
         fileHandler.loadCompetitionResults(clubManager.getMemberArrayList());
         fileHandler.loadPayments(clubManager.getMemberArrayList());
 
+        // trainers must be loaded before teams, since teams refer to them
+        if (new java.io.File("trainers.csv").exists()) {
+            fileHandler.loadTrainers(clubManager.getTrainers());
+            clubManager.syncNextTrainerId();
+        }
+        if (new java.io.File("teams.csv").exists()) {
+            fileHandler.loadTeams(clubManager.getTeams(), this);
+            clubManager.syncNextTeamNum();
+        }
     }
 
     public ArrayList<Member> getMemberArrayList() {
