@@ -129,4 +129,10 @@ public class Controller {
         changed = true;
         return surplus;
     }
+
+
+
+    public ArrayList<Competitive_swimmer> getDisciplineBestTime(Discipline discipline){
+        return clubManager.getTop5(discipline);
+    }
 }

@@ -35,6 +35,7 @@ public class UserInterface {
                 case "add competition result" -> registerCompetitionResult();
                 case "show results" -> showResults();
                 case "show teams" -> promptListTeams();
+                case "show top5" -> showTop5();
                 case "exit" -> {
                     controller.saveData();
                     return;
@@ -56,6 +57,7 @@ public class UserInterface {
         System.out.println("- fees - lists all members and their annual membership fees");
         System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
         System.out.println("- exit - terminates the program");
+        System.out.println("- show top5 - shows the 5 fastest swimmers in a chosen discipline");
         System.out.println("- arrears - displays members with outstanding payments");
         System.out.println("- register payment - registers a member payment");
     }
@@ -535,4 +537,28 @@ public class UserInterface {
         }
         System.out.println(team.getTeamNumber() + " | Name: " + team.getTeamName() + "| Trainer: " + team.getTeamTrainer().getName() + " | Team member(s): " + team.getAllTeamMembers().size() + " | Is a junior team: " + team.isJunior());
     }
+
+    private void showTop5(){
+        Discipline discipline = parseDiscipline(scanner);
+        ArrayList<Competitive_swimmer> top5 = controller.getDisciplineBestTime(discipline);
+
+        if (top5.isEmpty()){
+            System.out.println("There are no times for this discipline");
+
+        } else {
+            for (int i = 0; i < top5.size(); i++){
+
+                Competitive_swimmer swimmer = top5.get(i);
+                System.out.println("Nr. " + (i + 1) + " " + swimmer.getName() + " | " + swimmer.getBestTime(discipline).getTime() + " sec | ");
+
+            }
+        }
+
+
+
+    }
+
+
+
+
 }
