@@ -42,11 +42,6 @@ public class Controller {
         return clubManager.calculateExpectedIncome();
     }
 
-    public void saveData() {
-        fileHandler.saveMembers(clubManager.getMemberArrayList());
-        fileHandler.saveTrainingResults(clubManager.getMemberArrayList());
-        fileHandler.saveCompetitionResults(clubManager.getMemberArrayList());
-        fileHandler.savePayments(clubManager.getMemberArrayList());
     public boolean saveData() throws FileNotFoundException {
         if (changed) {
             fileHandler.saveMembers(clubManager.getMemberArrayList());
