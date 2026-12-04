@@ -28,6 +28,10 @@ public class Controller {
         return clubManager.getMemberArrayList();
     }
 
+    public int calculateExpectedIncome() {
+        return clubManager.calculateExpectedIncome();
+    }
+
     public void saveData() {
         fileHandler.saveMembers(clubManager.getMemberArrayList());
         fileHandler.saveTrainingResults(clubManager.getMemberArrayList());

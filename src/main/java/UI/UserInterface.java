@@ -30,6 +30,7 @@ public class UserInterface {
                 case "members" -> listMembers();
                 case "add time" -> addTime();
                 case "fees" -> showAnnualFees();
+                case "expected income" -> showExpectedIncome();
                 case "arrears" -> viewArrears();
                 case "register payment" -> registerPayment();
                 case "add competition result" -> registerCompetitionResult();
@@ -54,6 +55,7 @@ public class UserInterface {
         System.out.println("- add competition result - registers a competition result");
         System.out.println("- show results - displays a swimmer's training and competition results");
         System.out.println("- fees - lists all members and their annual membership fees");
+        System.out.println("- expected income - displayes the total expected annual membership income");
         System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
         System.out.println("- exit - terminates the program");
         System.out.println("- arrears - displays members with outstanding payments");
@@ -309,6 +311,11 @@ public class UserInterface {
                 System.out.println(member.getUUID() + " | " + member.getName() + " | " + fee + " kr.");
             }
         }
+    }
+
+    private void showExpectedIncome() {
+        int expectedIncome = controller.calculateExpectedIncome();
+        System.out.println("Expected annual membership income: " + expectedIncome + " kr.");
     }
 
     private void viewArrears() {

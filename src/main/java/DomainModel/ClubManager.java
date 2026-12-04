@@ -31,6 +31,14 @@ public class ClubManager {
         return memberArrayList;
     }
 
+    public int calculateExpectedIncome() {
+        int totalIncome = 0;
+        for (Member member : memberArrayList) {
+            totalIncome += member.calculateFee(LocalDate.now());
+        }
+        return totalIncome;
+    }
+
     public ArrayList<Member> getMembersInArrears() {
         ArrayList<Member> arrears = new ArrayList<>();
         for (Member member : memberArrayList) {
