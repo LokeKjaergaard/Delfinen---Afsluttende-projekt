@@ -4,28 +4,38 @@ import Activities.Discipline;
 import DomainModel.*;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.PrintStream;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Scanner;
+
 import Membership.YearlyPayment;
 
 public class FileHandler {
-    private final String fileName;
     private final String HEADER = "UUID;name;dateOfBirth;activityType;disciplines";
     private final String TRAINING_HEADER = "UUID;discipline;time;date";
     private final String COMPETITION_HEADER = "UUID;competitionName;date;discipline;placement;time";
     private final String PAYMENT_HEADER = "UUID;year;amountOwed";
+    private final String TEAMS_HEADER = "name;id;memberType;trainer;memberUUID;discipline(s)";
+    private final String TRAINERS_HEADER = "id;name";
 
-    public FileHandler(String fileName) {
-        this.fileName = fileName;
-    }
+    private final String trainerFile = "trainers.csv";
+    private final String teamFile = "teams.csv";
+    private final String memberFile = "members.csv";
+    private final String paymentsFile = "payments.csv";
+    private final String trainingFile = "training_results.csv";
+    private final String competitionFile = "competition_results.csv";
 
-    public void saveMembers(List<Member> members) {
+    private int skippedLineCount;
 
-        try (PrintWriter writer = new PrintWriter(fileName)) {
+    public void saveMembers(List<Member> members) throws FileNotFoundException {
+
+        try (PrintStream writer = new PrintStream(memberFile)) {
             writer.println(HEADER);
 
             for (Member member : members) {
@@ -54,8 +64,8 @@ public class FileHandler {
 
     }
 
-    public void saveTrainingResults(List<Member> members) {
-        try (PrintWriter writer = new PrintWriter("training_results.csv")) {
+    public void saveTrainingResults(List<Member> members) throws FileNotFoundException {
+        try (PrintStream writer = new PrintStream(trainingFile)) {
             writer.println(TRAINING_HEADER);
 
             for (Member member : members) {
@@ -78,8 +88,49 @@ public class FileHandler {
         }
     }
 
-    public void saveCompetitionResults(List<Member> members) {
-        try (PrintWriter writer = new PrintWriter("competition_results.csv")) {
+    public void saveTrainers(List<Trainer> trainers) throws FileNotFoundException {
+        try (PrintStream output = new PrintStream(trainerFile)) {
+            output.println(TRAINERS_HEADER);
+            for (Trainer trainer : trainers) {
+                output.println(trainer.getId() + ";" + trainer.getName());
+            }
+        }
+    }
+
+    public void loadTrainers(List<Trainer> outTrainers) throws FileNotFoundException {
+        try (Scanner fileScanner = new Scanner(new File(trainerFile))) {
+            boolean isHeader = true;
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine();
+                if (isHeader) {
+                    isHeader = false;
+                    continue;
+                }
+                String[] fields = line.split(";", -1);
+                try {
+                    if (fields.length != 2) {
+                        throw new IllegalArgumentException("expected 2 fields, got " + fields.length);
+                    }
+                    outTrainers.add(new Trainer(Integer.parseInt(fields[0]), fields[1]));
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Skipping trainer line \"" + line + "\": " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    public void saveTeams(ArrayList<Team> teams) throws FileNotFoundException {
+        try (PrintStream output = new PrintStream(teamFile)) {
+            output.println(TEAMS_HEADER);
+
+            for (Team team : teams) {
+                output.println(toCsvTeam(team));
+            }
+        }
+    }
+
+    public void saveCompetitionResults(List<Member> members) throws FileNotFoundException {
+        try (PrintStream writer = new PrintStream(competitionFile)) {
             writer.println(COMPETITION_HEADER);
 
             for (Member member : members) {
@@ -98,8 +149,8 @@ public class FileHandler {
         }
     }
 
-    public void savePayments(List<Member> members) {
-        try (PrintWriter writer = new PrintWriter("payments.csv")) {
+    public void savePayments(List<Member> members) throws FileNotFoundException {
+        try (PrintStream writer = new PrintStream(paymentsFile)) {
             writer.println(PAYMENT_HEADER);
 
             for (Member member : members) {
@@ -117,7 +168,7 @@ public class FileHandler {
     }
 
     public void loadTrainingResults(List<Member> members) {
-        File file = new File("training_results.csv");
+        File file = new File(trainingFile);
 
         if (!file.exists()) {
             return;
@@ -165,7 +216,7 @@ public class FileHandler {
     }
 
     public void loadCompetitionResults(List<Member> members) {
-        File file = new File("competition_results.csv");
+        File file = new File(competitionFile);
 
         if (!file.exists()) {
             return;
@@ -195,7 +246,7 @@ public class FileHandler {
 
                 for (Member member : members) {
                     if (member.getUUID() == uuid && member instanceof Competitive_swimmer swimmer) {
-                        CompetitionResult result = new CompetitionResult(competitionName,date,discipline,placement,time);
+                        CompetitionResult result = new CompetitionResult(competitionName, date, discipline, placement, time);
 
                         swimmer.addCompetitionResult(result);
                         found = true;
@@ -216,7 +267,7 @@ public class FileHandler {
     }
 
     public void loadPayments(List<Member> members) {
-        File file = new File("payments.csv");
+        File file = new File(paymentsFile);
 
         if (!file.exists()) {
             return;
@@ -272,7 +323,7 @@ public class FileHandler {
     public ArrayList<Member> loadMembers() {
         ArrayList<Member> members = new ArrayList<>();
 
-        File file = new File(fileName);
+        File file = new File(memberFile);
 
         if (!file.exists()) {
             return members;
@@ -323,5 +374,119 @@ public class FileHandler {
             throw new IllegalStateException("Error loading members", e);
         }
         return members;
+    }
+
+    public Team parseTeam(String line, Controller controller) {
+        String[] fields = line.split(";", -1);
+        if (fields.length != 6) {
+            System.err.println("Skipping team line \"" + line + "\": expected 6 fields, got " + fields.length);
+            return null;
+        }
+        try {
+            String name = fields[0];
+            int id = Integer.parseInt(fields[1]);
+            String memberType = fields[2];
+            Member_type memberTypeFinal;
+            if (Objects.equals(memberType, "SENIOR")) {
+                memberTypeFinal = Member_type.SENIOR;
+            } else memberTypeFinal = Member_type.JUNIOR;
+            int trainerUUID = Integer.parseInt(fields[3]);
+            Trainer trainer = controller.getTrainerById(trainerUUID);
+            if (trainer == null) {
+                throw new IllegalArgumentException("trainer with id " + trainerUUID + " does not exist");
+            }
+
+            //parse uuid to integer arrayList.
+            // get the members from the members list loaded before this method is called;
+            ArrayList<Member> finalMembers = new ArrayList<>();
+            if (!fields[4].isBlank()) {
+                for (String stringUUID : fields[4].split(",")) {
+                    Member member = controller.getMemberByUUID(Integer.parseInt(stringUUID.trim()));
+                    if (member != null) {
+                        finalMembers.add(member);
+                    }
+                }
+            }
+
+            ArrayList<Discipline> disciplines = new ArrayList<>();
+            if (!fields[5].isBlank()) {
+                for (String d : fields[5].split(",")) {
+                    disciplines.add(Discipline.valueOf(d.trim()));
+                }
+            }
+
+            Team team = new Team(id, name, finalMembers, trainer, memberTypeFinal);
+            if (!disciplines.isEmpty()) {
+                team.setDisciplines(disciplines);
+            }
+            for (Member member : finalMembers) {
+                member.setAssignedTeam(team);
+            }
+            return team;
+
+        } catch (IllegalArgumentException | DateTimeParseException e) {
+            System.err.println("Skipping team line \"" + line + "\": " + e.getMessage());
+            return null;
+        }
+    }
+
+
+    private String toCsvTeam(Team team) {
+        return team.getTeamName() + ";"
+                + team.getTeamNumber() + ";"
+                + team.getTeamMemberType() + ";"
+                + team.getTeamTrainer().getId() + ";"
+                + parseTeamMembersFromTeam(team) + ";"
+                + parseDisciplineFromTeam(team);
+    }
+
+
+    private String parseTeamMembersFromTeam(Team team) {
+        String output = "";
+        ArrayList<Member> members = team.getAllTeamMembers();
+        boolean isFirst = true;
+        for (Member member : members) {
+            if (isFirst) {
+                output += member.getUUID();
+                isFirst = false;
+                continue;
+            }
+            output += "," + member.getUUID();
+        }
+        return output;
+    }
+
+    private String parseDisciplineFromTeam(Team team) {
+        String output = "";
+        ArrayList<Discipline> teamDisciplines = team.getTeamDisciplines();
+        boolean isFirst = true;
+        for (Discipline discipline : teamDisciplines) {
+            if (isFirst) {
+                output += discipline;
+                isFirst = false;
+                continue;
+            }
+            output += "," + discipline;
+        }
+        return output;
+    }
+
+    public void loadTeams(ArrayList<Team> outTeamList, Controller controller) throws FileNotFoundException {
+        Scanner fileScanner = new Scanner(new File(teamFile));
+        boolean isHeader = true;
+        while (fileScanner.hasNextLine()) {
+            String line = fileScanner.nextLine();
+            if (isHeader) {
+                isHeader = false;
+                continue;
+            }
+            Team team = parseTeam(line, controller);
+            if (team == null) {
+                skippedLineCount++;
+            } else {
+                outTeamList.add(team);
+            }
+        }
+        fileScanner.close();
     }
 }
