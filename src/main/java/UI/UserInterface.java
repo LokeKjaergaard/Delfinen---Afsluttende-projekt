@@ -268,7 +268,7 @@ public class UserInterface {
                 System.out.println("-|- show -|-");
                 System.out.println("- fees - lists all members and their annual membership fees");
                 System.out.println("- arrears - displays members with outstanding payments");
-                System.out.println("- expected income - displayes the total expected annual membership income");
+                System.out.println("- expected income - displays the total expected annual membership income");
 
                 System.out.println("-|- program -|-");
                 System.out.println("- logout - logouts the current user and returns to the login screen.");
