@@ -1,9 +1,5 @@
 package DomainModel;
 
-
-import Activities.Discipline;
-
-
 import java.time.LocalDate;
 
 public class BestTime {
