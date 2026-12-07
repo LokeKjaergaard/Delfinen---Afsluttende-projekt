@@ -31,8 +31,12 @@ public class UserInterface {
     private final User trainer = new User(3, "trainer", UserAccess.TRAINER);
     private final User finanser = new User(4, "finanser", UserAccess.FINANSER);
 
-    public UserInterface() throws FileNotFoundException {
-        controller.loadAll();
+    public UserInterface() {
+        try {
+            controller.loadAll();
+        } catch (FileNotFoundException e) {
+            System.out.println("One or more files were not found and were ignored. " + e.getMessage());
+        }
     }
 
     public void welcomeScreen() throws FileNotFoundException {
@@ -72,7 +76,7 @@ public class UserInterface {
         }
     }
 
-    private void login(User user) throws FileNotFoundException {
+    private void login(User user) {
         activeUser = user;
         System.out.println("Logged in as '" + activeUser.getUsername() + "'.");
         switch (activeUser.getAccess()) {
@@ -89,7 +93,7 @@ public class UserInterface {
         activeUser = null;
     }
 
-    private void startUIAdmin() throws FileNotFoundException {
+    private void startUIAdmin() {
         while (true) {
             if (activeUser == null) {
                 return;
@@ -120,7 +124,7 @@ public class UserInterface {
         }
     }
 
-    private void startUICEO() throws FileNotFoundException {
+    private void startUICEO() {
         while (true) {
             if (activeUser == null) {
                 return;
@@ -145,7 +149,7 @@ public class UserInterface {
         }
     }
 
-    private void startUITrainer() throws FileNotFoundException {
+    private void startUITrainer() {
         while (true) {
             if (activeUser == null) {
                 return;
@@ -171,7 +175,7 @@ public class UserInterface {
         }
     }
 
-    private void startUIFinans() throws FileNotFoundException {
+    private void startUIFinans() {
         while (true) {
             if (activeUser == null) {
                 return;
