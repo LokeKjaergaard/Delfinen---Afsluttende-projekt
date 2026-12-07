@@ -14,7 +14,7 @@ import java.util.List;
 public class Competitive_swimmer extends Member {
 
 
-    private Map<Discipline, BestTime> disciplineBestime = new HashMap<>();
+    private Map<Discipline, BestTime> disciplineBestTime = new HashMap<>();
     private ArrayList<CompetitionResult> competitionResults = new ArrayList<>();
 
     private List<Discipline> disciplines;
@@ -37,7 +37,7 @@ public class Competitive_swimmer extends Member {
     }
 
     public BestTime getBestTime(Discipline discipline) {
-        return disciplineBestime.get(discipline); // hent (null hvis ingen)
+        return disciplineBestTime.get(discipline); // hent (null hvis ingen)
     }
 
     //Saves a new training time if it is better than the swimmers current best time.
@@ -69,11 +69,11 @@ public class Competitive_swimmer extends Member {
     }
 
     public void addTime(Discipline discipline, BestTime newTime) {
-        BestTime current = disciplineBestime.get(discipline); // den tid der er gemt nu (eller null)
+        BestTime current = disciplineBestTime.get(discipline); // den tid der er gemt nu (eller null)
 
         // Gem kun hvis der ikke er en tid endnu, ELLER hvis den nye er hurtigere
         if (current == null || newTime.getTime() < current.getTime()) {
-            disciplineBestime.put(discipline, newTime);
+            disciplineBestTime.put(discipline, newTime);
         }
     }
 }
