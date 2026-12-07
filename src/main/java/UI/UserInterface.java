@@ -137,7 +137,6 @@ public class UserInterface {
                 case "create team" -> createTeam();
                 case "show teams" -> promptListTeams();
                 case "add member to team" -> addSingleMemberToTeam();
-                case "show top5" -> showTop5();
                 case "show trainers" -> showTrainers();
                 case "help" -> printHelp();
                 case "logout" -> logout();
