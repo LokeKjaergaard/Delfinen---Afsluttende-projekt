@@ -83,6 +83,7 @@ public class FileHandler {
                     }
                 }
             }
+            writer.close();
             if (writer.checkError()) {
                 throw new IllegalStateException("Error writing training results");
             }
@@ -107,44 +108,46 @@ public class FileHandler {
     }
 
     public void saveTrainers(List<Trainer> trainers) throws FileNotFoundException {
-        PrintStream output = new PrintStream(new File(trainerFile));
-        output.println(TRAINERS_HEADER);
-        for (Trainer trainer : trainers) {
-            output.println(trainer.getId() + ";" + trainer.getName());
+        try (PrintStream output = new PrintStream(new File(trainerFile))) {
+            output.println(TRAINERS_HEADER);
+            for (Trainer trainer : trainers) {
+                output.println(trainer.getId() + ";" + trainer.getName());
+            }
         }
-        output.close();
     }
 
-    public void loadTrainers(List<Trainer> outTrainers) throws FileNotFoundException {
+    public List<Trainer> loadTrainers() throws FileNotFoundException {
         File file = new File(trainerFile);
+        List<Trainer> trainers = new ArrayList<>();
         if (!file.exists()) {
-            return; // first run: no file yet
+            return trainers;
         }
-        Scanner fileScanner = new Scanner(file);
-        boolean isHeader = true;
-        while (fileScanner.hasNextLine()) {
-            String line = fileScanner.nextLine();
-            if (isHeader) {
-                isHeader = false;
-                continue;
-            }
-            Trainer trainer = parseTrainer(line);
-            if (trainer != null) {
-                outTrainers.add(trainer);
-            } else {
-                skippedLineCount++;
+        try (Scanner fileScanner = new Scanner(file)) {
+            boolean isHeader = true;
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine();
+                if (isHeader) {
+                    isHeader = false;
+                    continue;
+                }
+                Trainer trainer = parseTrainer(line);
+                if (trainer != null) {
+                    trainers.add(trainer);
+                } else {
+                    skippedLineCount++;
+                }
             }
         }
-        fileScanner.close();
+        return trainers;
     }
 
     public void saveTeams(ArrayList<Team> teams) throws FileNotFoundException {
-        PrintStream output = new PrintStream(new File(teamFile));
-        output.println(TEAMS_HEADER);
-        for (Team team : teams) {
-            output.println(toCsvTeam(team));
+        try (PrintStream output = new PrintStream(new File(teamFile))) {
+            output.println(TEAMS_HEADER);
+            for (Team team : teams) {
+                output.println(toCsvTeam(team));
+            }
         }
-        output.close();
     }
 
     public void saveCompetitionResults(List<Member> members) {
@@ -158,7 +161,7 @@ public class FileHandler {
                     }
                 }
             }
-
+            writer.close();
             if (writer.checkError()) {
                 throw new IllegalStateException("Error writing competition results");
             }
@@ -277,7 +280,6 @@ public class FileHandler {
             }
             if (scanner.ioException() != null) {
                 throw new IllegalStateException("Error loading competition results", scanner.ioException());
-
             }
         } catch (IOException e) {
             throw new IllegalStateException("Error loading competition results", e);
@@ -383,7 +385,6 @@ public class FileHandler {
 
                 members.add(member);
             }
-
             if (scanner.ioException() != null) {
                 throw new IllegalStateException("Error reading members", scanner.ioException());
             }
@@ -489,26 +490,28 @@ public class FileHandler {
         return output;
     }
 
-    public void loadTeams(ArrayList<Team> outTeamList, Controller controller) throws FileNotFoundException {
+    public ArrayList<Team> loadTeams(Controller controller) throws FileNotFoundException {
+        ArrayList<Team> teams = new ArrayList<>();
         File file = new File(teamFile);
         if (!file.exists()) {
-            return;
+            return teams;
         }
-        Scanner fileScanner = new Scanner(file);
-        boolean isHeader = true;
-        while (fileScanner.hasNextLine()) {
-            String line = fileScanner.nextLine();
-            if (isHeader) {
-                isHeader = false;
-                continue;
-            }
-            Team team = parseTeam(line, controller);
-            if (team == null) {
-                skippedLineCount++;
-            } else {
-                outTeamList.add(team);
+        try (Scanner fileScanner = new Scanner(file)) {
+            boolean isHeader = true;
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine();
+                if (isHeader) {
+                    isHeader = false;
+                    continue;
+                }
+                Team team = parseTeam(line, controller);
+                if (team == null) {
+                    skippedLineCount++;
+                } else {
+                    teams.add(team);
+                }
             }
         }
-        fileScanner.close();
+        return teams;
     }
 }

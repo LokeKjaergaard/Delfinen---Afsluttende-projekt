@@ -25,9 +25,10 @@ public class Controller {
         fileHandler.loadPayments(clubManager.getMemberArrayList());
 
         // trainers must be loaded before teams, since teams refer to them
-        fileHandler.loadTrainers(clubManager.getTrainers());
+        clubManager.getTrainers().addAll(fileHandler.loadTrainers());
+
         clubManager.syncNextTrainerId();
-        fileHandler.loadTeams(clubManager.getTeams(), this);
+        clubManager.getTeams().addAll(fileHandler.loadTeams(this));
         clubManager.syncNextTeamNum();
 
     }
