@@ -10,6 +10,8 @@ import DomainModel.Competitive_swimmer;
 import DomainModel.Member;
 import DomainModel.BestTime;
 import DomainModel.CompetitionResult;
+import Users.User;
+import Users.UserAccess;
 
 import java.io.FileNotFoundException;
 import java.time.DateTimeException;
@@ -22,12 +24,78 @@ import java.util.concurrent.CancellationException;
 public class UserInterface {
     private final Scanner scanner = new Scanner(System.in);
     private final Controller controller = new Controller();
+    private User activeUser;
 
-    public void startUI() throws FileNotFoundException {
+    private final User admin = new User(1, "admin", UserAccess.ADMIN);
+    private final User ceo = new User(2, "ceo", UserAccess.CEO);
+    private final User trainer = new User(3, "trainer", UserAccess.TRAINER);
+    private final User finanser = new User(4, "finanser", UserAccess.FINANSER);
+
+    public UserInterface() throws FileNotFoundException {
         controller.loadAll();
+    }
+
+    public void welcomeScreen() throws FileNotFoundException {
         while (true) {
             System.out.println();
-            printTextWithBorder("Main menu");
+            printTextWithBorder("Welcome");
+            System.out.println("Please select a user");
+            System.out.println("login <user> | exit");
+
+            System.out.println("- Admin - all tools available");
+            System.out.println("- CEO - member management and trainer management");
+            System.out.println("- Trainer - member, teams and time result management");
+            System.out.println("- Finanser - financing");
+            System.out.println("- exit - saves and exits the program");
+
+            String[] inputRaw = awaitInput(scanner, "").split(" ", 2);
+            String command = inputRaw[0].toLowerCase();
+            String arg;
+
+            switch (command) {
+                case "login" -> {
+                    arg = inputRaw[1].toLowerCase();
+                    switch (arg) {
+                        case "admin" -> login(admin);
+                        case "ceo" -> login(ceo);
+                        case "trainer" -> login(trainer);
+                        case "finanser" -> login(finanser);
+                        default -> System.out.println("That user does not exit!");
+                    }
+                }
+                case "exit" -> {
+                    exitMsg();
+                    return;
+                }
+                default -> System.out.println("Unknown command!");
+            }
+        }
+    }
+
+    private void login(User user) throws FileNotFoundException {
+        activeUser = user;
+        System.out.println("Logged in as '" + activeUser.getUsername() + "'.");
+        switch (activeUser.getAccess()) {
+            case ADMIN -> startUIAdmin();
+            case CEO -> startUICEO();
+            case TRAINER -> startUITrainer();
+            case FINANSER -> startUIFinans();
+            default -> System.out.println("Unknown user type!");
+        }
+    }
+
+    private void logout() {
+        System.out.println("Signing out. Goodbye!");
+        activeUser = null;
+    }
+
+    private void startUIAdmin() throws FileNotFoundException {
+        while (true) {
+            if (activeUser == null) {
+                return;
+            }
+            System.out.println();
+            printTextWithBorder("ADMIN Main menu");
             System.out.println("Type 'help' for commands.");
             String input = awaitInput(scanner, "Please make your choice.").toLowerCase();
             switch (input) {
@@ -46,11 +114,79 @@ public class UserInterface {
                 case "show top5" -> showTop5();
                 case "show trainers" -> showTrainers();
                 case "help" -> printHelp();
-                case "exit" -> {
-                    exitMsg();
-                    return;
-                }
-                default -> System.out.println("Invalid action!");
+                case "logout" -> logout();
+                default -> System.out.println("Invalid command! Type 'help' for possible commands.");
+            }
+        }
+    }
+
+    private void startUICEO() throws FileNotFoundException {
+        while (true) {
+            if (activeUser == null) {
+                return;
+            }
+            System.out.println();
+            printTextWithBorder("CEO Main menu");
+            System.out.println("Type 'help' for commands.");
+            String input = awaitInput(scanner, "Please make your choice.").toLowerCase();
+            switch (input) {
+                case "create" -> createMember();
+                case "members" -> listMembers();
+                case "add time" -> addTime();
+                case "arrears" -> viewArrears();
+                case "create team" -> createTeam();
+                case "show teams" -> promptListTeams();
+                case "add member to team" -> addSingleMemberToTeam();
+                case "show trainers" -> showTrainers();
+                case "help" -> printHelp();
+                case "logout" -> logout();
+                default -> System.out.println("Invalid command! Type 'help' for possible commands.");
+            }
+        }
+    }
+
+    private void startUITrainer() throws FileNotFoundException {
+        while (true) {
+            if (activeUser == null) {
+                return;
+            }
+            System.out.println();
+            printTextWithBorder("Trainer Main menu");
+            System.out.println("Type 'help' for commands.");
+            String input = awaitInput(scanner, "Please make your choice.").toLowerCase();
+            switch (input) {
+                case "create" -> createMember();
+                case "members" -> listMembers();
+                case "add time" -> addTime();
+                case "add competition result" -> registerCompetitionResult();
+                case "show results" -> showResults();
+                case "create team" -> createTeam();
+                case "show teams" -> promptListTeams();
+                case "add member to team" -> addSingleMemberToTeam();
+                case "show top5" -> showTop5();
+                case "help" -> printHelp();
+                case "logout" -> logout();
+                default -> System.out.println("Invalid command! Type 'help' for possible commands.");
+            }
+        }
+    }
+
+    private void startUIFinans() throws FileNotFoundException {
+        while (true) {
+            if (activeUser == null) {
+                return;
+            }
+            System.out.println();
+            printTextWithBorder("Financer Main menu");
+            System.out.println("Type 'help' for commands.");
+            String input = awaitInput(scanner, "Please make your choice.").toLowerCase();
+            switch (input) {
+                case "fees" -> showAnnualFees();
+                case "arrears" -> viewArrears();
+                case "register payment" -> registerPayment();
+                case "help" -> printHelp();
+                case "logout" -> logout();
+                default -> System.out.println("Invalid command! Type 'help' for possible commands.");
             }
         }
     }
@@ -58,36 +194,87 @@ public class UserInterface {
     private void exitMsg() throws FileNotFoundException {
         boolean saveResult = controller.saveData();
         if (saveResult) {
-            System.out.println("Saved new data.");
+            System.out.println("Saved new data to file.");
         }
         System.out.println("Goodbye!");
     }
 
     // PLEASE: write any new commands in this section!
     private void printHelp() {
-        System.out.println();
-        printTextWithBorder("Possible commands");
-        System.out.println("-|- create -|-");
-        System.out.println("- create - creates a new member to the database.");
-        System.out.println("- create team - creates a new team, which prompts you to fill out its info");
-        System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
-        System.out.println("- add competition result - registers a competition result");
-        System.out.println("- register payment - registers a member payment");
-        System.out.println("- add member to team - adds a single member to a team of choice");
+        switch (activeUser.getAccess()) {
+            case ADMIN -> {
+                System.out.println();
+                printTextWithBorder("Possible commands");
+                System.out.println("-|- create -|-");
+                System.out.println("- create - creates a new member to the database.");
+                System.out.println("- create team - creates a new team, which prompts you to fill out its info");
+                System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
+                System.out.println("- add competition result - registers a competition result");
+                System.out.println("- register payment - registers a member payment");
+                System.out.println("- add member to team - adds a single member to a team of choice");
 
-        System.out.println("-|- show -|-");
-        System.out.println("- members - lists all current members");
-        System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
-        System.out.println("- show results - displays a swimmer's training and competition results");
-        System.out.println("- fees - lists all members and their annual membership fees");
-        System.out.println("- expected income - displayes the total expected annual membership income");
-        System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
-        System.out.println("- exit - terminates the program");
-        System.out.println("- arrears - displays members with outstanding payments");
-        System.out.println("- show top5 - shows the 5 fastest swimmers in a chosen discipline");
+                System.out.println("-|- show -|-");
+                System.out.println("- members - lists all current members");
+                System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
+                System.out.println("- show results - displays a swimmer's training and competition results");
+                System.out.println("- fees - lists all members and their annual membership fees");
+                System.out.println("- arrears - displays members with outstanding payments");
+                System.out.println("- show top5 - shows the 5 fastest swimmers in a chosen discipline");
 
-        System.out.println("-|- program -|-");
-        System.out.println("- exit - saves data and then closes the program");
+                System.out.println("-|- program -|-");
+                System.out.println("- logout - logouts the current user and returns to the login screen.");
+            }
+            case CEO -> {
+                System.out.println();
+                printTextWithBorder("Possible commands");
+                System.out.println("-|- create -|-");
+                System.out.println("- create - creates a new member to the database.");
+                System.out.println("- create team - creates a new team, which prompts you to fill out its info");
+
+                System.out.println("-|- show -|-");
+                System.out.println("- members - lists all current members");
+                System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
+                System.out.println("- show results - displays a swimmer's training and competition results");
+
+                System.out.println("-|- program -|-");
+                System.out.println("- logout - logouts the current user and returns to the login screen.");
+            }
+            case TRAINER -> {
+                System.out.println();
+                printTextWithBorder("Possible commands");
+                System.out.println("-|- create -|-");
+                System.out.println("- create - creates a new member to the database.");
+                System.out.println("- create team - creates a new team, which prompts you to fill out its info");
+                System.out.println("- add time - create a new compilation time, for a given discipline, into the database");
+                System.out.println("- add competition result - registers a competition result");
+                System.out.println("- add member to team - adds a single member to a team of choice");
+
+                System.out.println("-|- show -|-");
+                System.out.println("- members - lists all current members");
+                System.out.println("- show teams - Shows teams, either all teams, only juniors or seniors only");
+                System.out.println("- show results - displays a swimmer's training and competition results");
+                System.out.println("- show top5 - shows the 5 fastest swimmers in a chosen discipline");
+
+                System.out.println("-|- program -|-");
+                System.out.println("- logout - logouts the current user and returns to the login screen.");
+            }
+            case FINANSER -> {
+                System.out.println();
+                printTextWithBorder("Possible commands");
+                System.out.println("-|- create -|-");
+                System.out.println("- register payment - registers a member payment");
+
+                System.out.println("-|- show -|-");
+                System.out.println("- fees - lists all members and their annual membership fees");
+                System.out.println("- arrears - displays members with outstanding payments");
+                System.out.println("- expected income - displays the total expected annual membership income");
+
+                System.out.println("-|- program -|-");
+                System.out.println("- logout - logouts the current user and returns to the login screen.");
+            }
+        }
+
+
     }
 
     private ActivityType parseActivityType() {
