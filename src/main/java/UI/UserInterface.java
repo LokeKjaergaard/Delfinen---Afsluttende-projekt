@@ -66,7 +66,13 @@ public class UserInterface {
 
             switch (command) {
                 case "login" -> {
-                    arg = inputRaw[1].toLowerCase();
+                    try {
+                        arg = inputRaw[1].toLowerCase();
+                    } catch (ArrayIndexOutOfBoundsException e) {
+                        System.out.println("login is missing a chosen user. Type: 'login <user>' to login");
+                        continue;
+                    }
+
                     switch (arg) {
                         case "admin" -> login(admin);
                         case "ceo" -> login(ceo);
