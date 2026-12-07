@@ -38,6 +38,10 @@ public class Controller {
         return clubManager.getMemberArrayList();
     }
 
+    public int calculateExpectedIncome() {
+        return clubManager.calculateExpectedIncome();
+    }
+
     public boolean saveData() throws FileNotFoundException {
         if (changed) {
             fileHandler.saveMembers(clubManager.getMemberArrayList());
