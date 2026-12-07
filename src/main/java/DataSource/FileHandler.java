@@ -33,6 +33,10 @@ public class FileHandler {
 
     private int skippedLineCount;
 
+    public int getSkippedLineCount() {
+        return skippedLineCount;
+    }
+
     public void saveMembers(List<Member> members) {
 
         try (PrintStream writer = new PrintStream(memberFile)) {

@@ -33,9 +33,17 @@ public class UserInterface {
 
     public UserInterface() {
         try {
+            int skippedLines = 0;
+
             controller.loadAll();
+            skippedLines = controller.getSkippedLineCount();
+            if (skippedLines != 0) {
+                System.out.println("Some lines were skipped parsing some file(s)");
+            }
         } catch (FileNotFoundException e) {
             System.out.println("One or more files were not found and were ignored. " + e.getMessage());
+        } catch (IllegalStateException e) {
+            System.out.println("An error occurred parsing a file. " + e.getMessage());
         }
     }
 

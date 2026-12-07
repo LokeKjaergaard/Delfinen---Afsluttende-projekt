@@ -195,4 +195,8 @@ public class Controller {
     public ArrayList<Competitive_swimmer> getDisciplineBestTime(Discipline discipline){
         return clubManager.getTop5(discipline);
     }
+
+    public int getSkippedLineCount() {
+        return fileHandler.getSkippedLineCount();
+    }
 }
