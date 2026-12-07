@@ -2,12 +2,10 @@ package DomainModel;
 
 import Activities.Discipline;
 
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
 
 public class ClubManager {
     private final ArrayList<Member> memberArrayList = new ArrayList<>();
@@ -15,7 +13,10 @@ public class ClubManager {
     private final ArrayList<Integer> UUIDArrayList = new ArrayList<>();
     private final ArrayList<Team> teams = new ArrayList<>();
 
+    private final ArrayList<Trainer> trainers = new ArrayList<>();
+
     private int nextTeamNum = 0;
+    private int nextTrainerId = 0;
 
     public ArrayList<Member> getCompetitiveSwimmers() {
         ArrayList<Member> competitiveSwimmers = new ArrayList<>();
@@ -29,6 +30,14 @@ public class ClubManager {
 
     public ArrayList<Member> getMemberArrayList() {
         return memberArrayList;
+    }
+
+    public int calculateExpectedIncome() {
+        int totalIncome = 0;
+        for (Member member : memberArrayList) {
+            totalIncome += member.calculateFee(LocalDate.now());
+        }
+        return totalIncome;
     }
 
     public ArrayList<Member> getMembersInArrears() {
@@ -112,10 +121,42 @@ public class ClubManager {
         return teams.get(number);
     }
 
-    public boolean createTeam(ArrayList<Member> members, Member trainer, Member_type memberType) {
-        boolean result = teams.add(new Team(nextTeamNum, members, trainer, memberType ));
+    public ArrayList<Trainer> getTrainers() {
+        return trainers;
+    }
+
+    public Trainer getTrainerById(int id) {
+        for (Trainer trainer : trainers) {
+            if (trainer.getId() == id) {
+                return trainer;
+            }
+        }
+        return null;
+    }
+
+    public Trainer createTrainer(String name) {
+        Trainer trainer = new Trainer(nextTrainerId, name);
+        trainers.add(trainer);
+        nextTrainerId++;
+        return trainer;
+    }
+
+    public void syncNextTrainerId() {
+        for (Trainer trainer : trainers) {
+            nextTrainerId = Math.max(nextTrainerId, trainer.getId() + 1);
+        }
+    }
+
+    public boolean createTeam(String teamName, ArrayList<Member> members, Trainer trainer, Member_type memberType) {
+        boolean result = teams.add(new Team(nextTeamNum, teamName, members, trainer, memberType));
         nextTeamNum++;
         return result;
+    }
+
+    public void syncNextTeamNum() {
+        for (Team team : teams) {
+            nextTeamNum = Math.max(nextTeamNum, team.getTeamNumber() + 1);
+        }
     }
 
     public boolean deleteTeam(Team team) {
@@ -131,8 +172,7 @@ public class ClubManager {
                     resultList.add(member);
                 }
             }
-        }
-        else {
+        } else {
             for (Member member : memberArrayList) {
                 if (member.getMemberType(LocalDate.now()) == Member_type.SENIOR) {
                     resultList.add(member);
@@ -142,6 +182,14 @@ public class ClubManager {
         return resultList;
     }
 
+    public Team getSingleTeamById(int id) {
+        for (Team team : teams) {
+            if (team.getTeamNumber() == id) {
+                return team;
+            }
+        }
+        return null;
+    }
     //method for getting the top list using the bubbleSort method call
     public ArrayList<Competitive_swimmer> getTop5(Discipline discipline) {
 

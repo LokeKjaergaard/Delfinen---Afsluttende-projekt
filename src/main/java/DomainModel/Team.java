@@ -8,14 +8,15 @@ import java.util.ArrayList;
 public class Team {
     private int teamNumber;
     private String teamName;
-    private Member trainer; //todo: make a proper employee (trainer) class?
+    private Trainer trainer;
     private ArrayList<Member> members;
     private Member_type memberType;
-    private ArrayList<Discipline> disciplines;
+    private ArrayList<Discipline> disciplines = new ArrayList<>();
     private boolean isJunior;
 
-    public Team(int teamNumber, ArrayList<Member> members, Member trainer, Member_type memberType) {
+    public Team(int teamNumber, String teamName, ArrayList<Member> members, Trainer trainer, Member_type memberType) {
         setTeamNumber(teamNumber);
+        setTeamName(teamName);
         setTeamMembers(members);
         setTeamTrainer(trainer);
         setMemberType(memberType);
@@ -25,14 +26,13 @@ public class Team {
         return teamNumber;
     }
 
-    public Member getTeamTrainer() {
+    public Trainer getTeamTrainer() {
         return trainer;
     }
 
     public ArrayList<Member> getAllTeamMembers() {
         return members;
     }
-
 
     public Member_type getTeamMemberType() {
         return memberType;
@@ -47,23 +47,24 @@ public class Team {
     }
 
     public boolean isJunior() {
-        return  isJunior;
+        return isJunior;
     }
 
     public void setTeamNumber(int teamNumber) {
         this.teamNumber = teamNumber;
     }
 
-    public void setTeamTrainer(Member trainer) {
+    public void setTeamTrainer(Trainer trainer) {
         if (trainer == null) {
             throw new IllegalArgumentException(
                     "A Trainer must be assigned!"
             );
         }
         this.trainer = trainer;
+        trainer.assignTeam(this);
     }
 
-    // private: we don't want people to be able to replace the completely change the member list after creation.
+    // private: we don't want people to be able to completely replace the member list after creation.
     private void setTeamMembers(ArrayList<Member> members) {
         this.members = members;
     }
@@ -148,6 +149,9 @@ public class Team {
         if (member.getAssignedTeam() == this) {
             return false;
         }
+        if (member.getMemberType(LocalDate.now()) != this.memberType) {
+            return false;
+        }
         member.setAssignedTeam(this);
         return members.add(member);
     }
@@ -156,7 +160,7 @@ public class Team {
         if (!members.contains(member)) {
             return false;
         }
-        member.setAssignedTeam(this);
+        member.setAssignedTeam(null);
         return members.remove(member);
     }
 }

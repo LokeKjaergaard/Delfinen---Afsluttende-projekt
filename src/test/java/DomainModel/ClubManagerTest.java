@@ -74,6 +74,32 @@ class ClubManagerTest {
         assertNotNull(clubManager.getMemberArrayList());
     }
 
+    @Test
+    void testCalculateExpectedIncome() {
+        //Arrange
+        clubManager.createMember("Junior", LocalDate.now().minusYears(15), ActivityType.EXERCISER,List.of());
+        clubManager.createMember("Senior", LocalDate.now().minusYears(30), ActivityType.EXERCISER,List.of());
+        clubManager.createMember("Senior2", LocalDate.now().minusYears(65), ActivityType.EXERCISER,List.of());
+        clubManager.createMember("Passive", LocalDate.now().minusYears(30), ActivityType.PASSIVE,List.of());
+
+        //Act
+        int expectedIncome = clubManager.calculateExpectedIncome();
+
+        //Assert
+        assertEquals(4300, expectedIncome);
+
+    }
+
+    @Test
+    void testCalculateExpectedIncomeEmptyClub() {
+        //Arrange - håndteres af @BeforeEach
+
+        //Act
+        int expectedIncome = clubManager.calculateExpectedIncome();
+
+        //Assert
+        assertEquals(0, expectedIncome);
+    }
 
 
     private Competitive_swimmer addSwimmer(String name, Discipline discipline, double time) {
