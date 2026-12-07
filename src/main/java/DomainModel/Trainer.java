@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Trainer {
     private final int id;
     private String name;
-    private ArrayList<Team> assignedTeams = new ArrayList<>();
+    private final ArrayList<Team> assignedTeams = new ArrayList<>();
 
     public Trainer(int id, String name) {
         this.id = id;
