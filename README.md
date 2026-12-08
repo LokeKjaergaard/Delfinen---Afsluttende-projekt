@@ -8,7 +8,7 @@
 | Nikolaj Vedel Thage  |  SirHrVedel      |
 
 
-Sådan bruges programmet
+## Sådan bruges programmet
 
 Når programmet starter, vises en menu. Vælg en funktion ved at skrive tallet og trykke Enter.
 
@@ -19,7 +19,7 @@ Træner	Se junior- og seniorhold, registrer træningstid, registrer stævneresul
 
 Datoer skrives som dd-MM-yyyy, f.eks. 24-03-2008.
 
-Data
+### Data
 
 Alle medlemmer, betalinger og resultater gemmes i tekstfiler i mappen data/ og indlæses automatisk, når programmet starter. Lukker du programmet og starter det igen, er intet gået tabt.
 
