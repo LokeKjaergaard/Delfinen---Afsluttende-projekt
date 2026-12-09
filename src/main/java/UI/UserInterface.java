@@ -29,7 +29,7 @@ public class UserInterface {
     private final User admin = new User(1, "admin", UserAccess.ADMIN);
     private final User ceo = new User(2, "ceo", UserAccess.CEO);
     private final User trainer = new User(3, "trainer", UserAccess.TRAINER);
-    private final User finanser = new User(4, "finanser", UserAccess.FINANSER);
+    private final User cashier = new User(4, "cashier", UserAccess.CASHIER);
 
     public UserInterface() {
         try {
@@ -79,7 +79,7 @@ public class UserInterface {
                         case "admin" -> login(admin);
                         case "ceo" -> login(ceo);
                         case "trainer" -> login(trainer);
-                        case "finanser" -> login(finanser);
+                        case "finanser" -> login(cashier);
                         default -> System.out.println("That user does not exit!");
                     }
                 }
@@ -99,7 +99,7 @@ public class UserInterface {
             case ADMIN -> startUIAdmin();
             case CEO -> startUICEO();
             case TRAINER -> startUITrainer();
-            case FINANSER -> startUIFinans();
+            case CASHIER -> startUICashier();
             default -> System.out.println("Unknown user type!");
         }
     }
@@ -191,7 +191,7 @@ public class UserInterface {
         }
     }
 
-    private void startUIFinans() {
+    private void startUICashier() {
         while (true) {
             if (activeUser == null) {
                 return;
@@ -278,7 +278,7 @@ public class UserInterface {
                 System.out.println("-|- program -|-");
                 System.out.println("- logout - logouts the current user and returns to the login screen.");
             }
-            case FINANSER -> {
+            case CASHIER -> {
                 System.out.println();
                 printTextWithBorder("Possible commands");
                 System.out.println("-|- create -|-");
