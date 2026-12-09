@@ -44,6 +44,8 @@ public class UserInterface {
             System.out.println("One or more files were not found and were ignored. " + e.getMessage());
         } catch (IllegalStateException e) {
             System.out.println("An error occurred parsing a file. " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("An error occured while loading. " + e.getMessage());
         }
     }
 
