@@ -53,16 +53,16 @@ public class UserInterface {
         while (true) {
             System.out.println();
             printTextWithBorder("Welcome");
-            System.out.println("Please select a user");
-            System.out.println("login <user> | exit");
-
+            System.out.println("Login in by typing 'login <user>'. The <> must be omitted");
+            System.out.println();
+            System.out.println("Types of users:");
             System.out.println("- Admin - all tools available");
             System.out.println("- CEO - member management and trainer management");
             System.out.println("- Trainer - member, teams and time result management");
-            System.out.println("- Finanser - financing");
-            System.out.println("- exit - saves and exits the program");
+            System.out.println("- Cashier - financing");
+            System.out.println("- Exit - saves and exits the program");
 
-            String[] inputRaw = awaitInput(scanner, "").split(" ", 2);
+            String[] inputRaw = awaitInput(scanner, "Please select a user...").split(" ", 2);
             String command = inputRaw[0].toLowerCase();
             String arg;
 
@@ -79,7 +79,7 @@ public class UserInterface {
                         case "admin" -> login(admin);
                         case "ceo" -> login(ceo);
                         case "trainer" -> login(trainer);
-                        case "finanser" -> login(cashier);
+                        case "cashier" -> login(cashier);
                         default -> System.out.println("That user does not exit!");
                     }
                 }
@@ -197,7 +197,7 @@ public class UserInterface {
                 return;
             }
             System.out.println();
-            printTextWithBorder("Financer Main menu");
+            printTextWithBorder("Cashier Main menu");
             System.out.println("Type 'help' for commands.");
             String input = awaitInput(scanner, "Please make your choice.").toLowerCase();
             switch (input) {
